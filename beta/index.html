@@ -199,6 +199,94 @@ body.ext .top .btn.blue,body.ext .search{display:none}
 .tour-hl{outline:3px solid #FFBF00!important;outline-offset:4px;border-radius:10px;transition:outline-color .2s}
 #tour{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:min(400px,calc(100vw - 36px));background:#000F47;color:#fff;border-radius:14px;padding:16px 18px;z-index:30;box-shadow:0 12px 40px rgba(0,15,71,.35)}
 #tour .btn.blue{background:#0B4BFF;border-color:#0B4BFF}
+
+/* partner portal: calm, Apple-like */
+:root{--pp-bg:light-dark(#f5f5f7,#000);--pp-card:light-dark(#fff,#1c1c1e);--pp-ink:light-dark(#1d1d1f,#f5f5f7);--pp-soft:light-dark(#6e6e73,#a1a1a6);--pp-line:light-dark(#ececf0,#2c2c2e);--pp-fill:light-dark(#e8e8ed,#2c2c2e)}
+body.ext{background:var(--pp-bg);color:var(--pp-ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,Arial,sans-serif}
+body.ext .app{grid-template-columns:1fr}
+body.ext .rail{display:none}
+body.ext .top{background:color-mix(in srgb,var(--pp-bg) 80%,transparent);border-bottom:1px solid var(--pp-line);top:0}
+body.ext #presentBtn{display:none}
+body.ext .view{max-width:none;padding-top:8px}
+body.ext .toast{border-radius:980px}
+.pp-brand{font-family:Georgia,serif;letter-spacing:.12em;font-weight:700;color:var(--pp-ink);font-size:16px}
+.pp-crumb{margin-left:12px;color:var(--pp-soft);font-size:14px}
+.pp{max-width:860px;margin:0 auto;padding:12px 0 56px}
+.pp-hello{color:var(--pp-soft);font-size:17px;margin:16px 0 4px}
+.pp-title{font-family:inherit;font-size:clamp(34px,5vw,48px);font-weight:700;letter-spacing:-.025em;line-height:1.08;margin:0}
+.pp-sub{font-size:19px;color:var(--pp-soft);margin:10px 0 0;line-height:1.4}
+.pp-sub b{color:var(--pp-ink);font-weight:600}
+.pp-steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:34px 0 6px}
+.pp-step{position:relative;padding-top:24px;font-size:12px;color:var(--pp-soft);text-align:center;line-height:1.3}
+.pp-step::before{content:"";position:absolute;top:6px;left:0;right:0;height:2px;background:var(--pp-fill)}
+.pp-step:first-child::before{left:50%}.pp-step:last-child::before{right:50%}
+.pp-step.done::before{background:var(--blue)}
+.pp-step.cur::before{background:linear-gradient(90deg,var(--blue) 50%,var(--pp-fill) 50%)}
+.pp-step i{position:absolute;top:1px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--pp-fill);z-index:1}
+.pp-step.done i{background:var(--blue)}
+.pp-step.cur i{background:var(--pp-card);box-shadow:0 0 0 3px var(--blue)}
+.pp-step.cur{color:var(--pp-ink);font-weight:600}
+.pp-seg{display:inline-flex;gap:2px;background:var(--pp-fill);border-radius:10px;padding:3px;margin:30px 0 20px;max-width:100%;overflow-x:auto}
+.pp-seg button{border:0;background:transparent;color:var(--pp-ink);padding:7px 18px;border-radius:8px;font:500 14px/1.2 inherit;cursor:pointer;white-space:nowrap;min-height:34px}
+.pp-seg button.on{background:var(--pp-card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.pp-seg-sm{margin:0}
+.pp-card{background:var(--pp-card);border-radius:18px;padding:26px 28px;margin-bottom:16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.pp-card h2{font-family:inherit;font-size:21px;font-weight:600;letter-spacing:-.015em;margin:0 0 4px}
+.pp-eyebrow{font-size:13px;color:var(--pp-soft);margin:0 0 6px;font-weight:500}
+.pp-muted{color:var(--pp-soft);font-size:15px;margin:4px 0 0;line-height:1.45}
+.pp-next{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.pp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pp-grid .pp-card{margin-bottom:0}
+.pp-grid+.pp-card{margin-top:16px}
+.pp-btn{background:var(--blue);color:#fff;border:0;border-radius:980px;padding:10px 22px;font:500 15px/1.2 inherit;cursor:pointer;min-height:42px;white-space:nowrap}
+.pp-btn.sec{background:var(--pp-fill);color:var(--pp-ink)}
+.pp-btn:disabled{opacity:.35;cursor:not-allowed}
+.pp-btn:focus-visible,.pp-seg button:focus-visible,.pp-link:focus-visible{outline:3px solid var(--mid);outline-offset:2px}
+.pp-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--pp-line);font-size:15.5px}
+.pp-row:last-child{border-bottom:0}
+.pp-ok{color:light-dark(#1d8a3a,#30d158);font-weight:500}.pp-amb{color:light-dark(#b25000,#ff9f0a);font-weight:500}.pp-bad{color:light-dark(#d70015,#ff453a);font-weight:500}.pp-dim{color:var(--pp-soft)}
+.pp-contact{display:flex;gap:14px;align-items:center}
+.pp-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.pp-alloc{margin-top:18px}
+.pp-arow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 52px 36px;gap:14px;align-items:center;padding:9px 0;font-size:15.5px}
+.pp-arow b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.pp-arow em{font-style:normal;font-size:13px;color:var(--pp-soft);font-variant-numeric:tabular-nums}
+.pp-bar{height:8px;background:var(--pp-fill);border-radius:4px;overflow:hidden}
+.pp-bar i{display:block;height:100%;background:var(--blue);border-radius:4px}
+.pp-note{margin:16px 0 0;font-size:15px;color:var(--pp-soft)}.pp-note b{color:var(--pp-ink)}
+.pp-msg{background:var(--pp-fill);border-radius:14px;padding:10px 14px;margin:12px 0;max-width:85%}
+.pp-msg.me{margin-left:auto;background:color-mix(in srgb,var(--blue) 12%,var(--pp-card))}
+.pp-msg small{display:block;color:var(--pp-soft);font-size:12px;margin-top:4px}
+.pp-input{display:block;width:100%;margin-top:12px;font:16px/1.4 inherit;color:var(--pp-ink);background:var(--pp-card);border:1px solid var(--pp-fill);border-radius:12px;padding:11px 14px}
+textarea.pp-input{min-height:84px;resize:vertical}
+.pp-input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 20%,transparent)}
+.pp-compose{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.pp-select{font:15px inherit;color:var(--pp-ink);background:var(--pp-fill);border:0;border-radius:980px;padding:9px 14px;width:auto}
+.pp-compose .pp-btn{margin-left:auto}
+.pp-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.pp-stat{background:var(--pp-bg);border-radius:14px;padding:16px}
+.pp-stat b{display:block;font-size:clamp(24px,3.4vw,32px);font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pp-stat span{font-size:13px;color:var(--pp-soft)}
+.pp-links{display:flex;gap:20px;flex-wrap:wrap;margin-top:6px}
+.pp-link{background:none;border:0;color:var(--blue);font:15px inherit;cursor:pointer;padding:6px 0}
+.pp-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pp-chips button{border:1px solid var(--pp-fill);background:var(--pp-card);color:var(--pp-ink);border-radius:980px;padding:7px 14px;font:14px inherit;cursor:pointer}
+.pp-chips button.on{background:var(--ink);color:var(--pp-card);border-color:var(--ink)}
+.pp-foot{font-size:12px;color:var(--pp-soft);margin:14px 0 0}
+.pp-q{padding:18px 0;border-bottom:1px solid var(--pp-line)}
+.pp-q:last-of-type{border-bottom:0}
+.pp-q p{margin:0;font-size:16px;line-height:1.45}
+.pp-yn{display:inline-flex;gap:2px;background:var(--pp-fill);border-radius:10px;padding:3px;margin-top:12px}
+.pp-yn label{position:relative}
+.pp-yn input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.pp-yn span{display:block;padding:7px 22px;border-radius:8px;font-size:15px}
+.pp-yn input:checked+span{background:var(--pp-card);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
+.pp-yn input:focus-visible+span{outline:3px solid var(--mid)}
+.pp-check{display:flex;gap:10px;align-items:center;font-size:16px}
+.pp-check input{width:20px;height:20px;accent-color:var(--blue)}
+.pp-nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+body.ext .fig text{fill:var(--pp-soft);stroke:var(--pp-card)}
+@media(max-width:700px){.pp-grid{grid-template-columns:1fr}.pp-card{padding:20px}.pp-step span{display:none}.pp-step.cur span{display:block;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}.pp-steps{margin-bottom:26px}.pp-arow{grid-template-columns:minmax(0,1fr) 70px 46px;}.pp-arow .pp-bar{display:none}.pp-stats{grid-template-columns:1fr}.pp-seg button{padding:7px 12px}}
 @media(max-width:1180px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.erd{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:960px){.app{grid-template-columns:1fr}.rail{position:sticky;top:0;z-index:10;height:auto;flex-direction:row;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));overflow-x:auto}.logo{border:0;padding:0 8px 0 4px;flex:none}.logo span{display:none}.nav{flex-direction:row;margin:0}.nav a{padding:7px 10px;white-space:nowrap}.nav a .lbl{display:none}.railh,.mlist,.railfoot{display:none}.top{top:52px}.g32,.g2{grid-template-columns:1fr}.arch{grid-template-columns:1fr}.arch .arrow{transform:rotate(90deg);height:36px}.erd{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.top{padding:10px 16px;flex-wrap:wrap}.search{width:100%;order:3}.view{padding:16px 16px 40px}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi strong{font-size:24px}.stepper{grid-template-columns:repeat(7,minmax(0,1fr))}.st{font-size:0;padding-right:0}.st.cur{font-size:12px;grid-column:span 1}.gr,.axis{grid-template-columns:104px minmax(0,1fr)}.form{grid-template-columns:1fr}.erd{grid-template-columns:1fr}.tbl{font-size:13px}.tbl th,.tbl td{padding:7px 5px}.card{padding:14px}}
@@ -593,7 +681,7 @@ function verEditor(m,cur){const base=cur?cur.alloc:[['Australian equities',25,'2
 
 /* ---------- benchmarking (three lenses, per ASIC REP 849 and RG 234) ---------- */
 const BENCH=[
- {k:'comp',n:'Composite SAA benchmark',g:'Composite',c:'#82BAFF',d:'Model SAA weights applied to the APRA performance-test style asset-class indices'},
+ {k:'comp',n:'Composite benchmark',g:'Composite',c:'#82BAFF',d:'Model SAA weights applied to the APRA performance-test style asset-class indices'},
  {k:'peer',n:'Peer group median (multisector growth)',g:'Peer',c:'#2F7500',d:'Median of a multisector growth peer group, with the 25th–75th percentile band'},
  {k:'asx200',n:'S&P/ASX 200 Accumulation',g:'Market',c:'#FFBF00'},
  {k:'asx300',n:'S&P/ASX 300 Accumulation',g:'Market',c:'#CB7E03'},
@@ -675,7 +763,7 @@ function drawBench(){
   bros.forEach(o=>o.disconnect());bros=[];
   document.querySelectorAll('.bfig').forEach(box=>{
     const m=mandates.find(x=>'bfig_'+x.id===box.id);const P=m&&perfFor(m);if(!P)return;
-    const sel=(m.bench&&m.bench.sel)||['comp','peer'];
+    const sel=benchSel(m);
     const lines=[...BENCH.filter(b=>sel.includes(b.k)).map(b=>({n:b.n,v:series(P.B[b.k]),c:b.c,w:1.8})),{n:'CPI + '+P.cp+'%',v:series(P.B.cpi),c:'var(--ink)',w:1.6,dash:1},{n:'Model',v:series(P.port),c:'var(--blue)',w:3.2}];
     let band=null;if(sel.includes('peer')){const cum=P.S.peers.map(series);band=cum[0].map((_,i)=>{const v=cum.map(c=>c[i]).sort((a,b)=>a-b);return [v[10],v[29]]})}
     const draw=()=>{const W=box.clientWidth,H=box.clientHeight;if(!W)return;const L=44,R=W<520?16:190,T=18,B=26;const all=lines.flatMap(l=>l.v).concat(band?band.flat():[]);let lo=Math.floor(Math.min(...all)/10)*10,hi=Math.ceil(Math.max(...all)/10)*10;
@@ -743,6 +831,13 @@ document.addEventListener('click',async e=>{
   else if(x==='edopen'){editM=m.id;render();setTimeout(()=>{const el=$('#ed_name');if(el){el.scrollIntoView({block:'center'});el.focus()}},60)}
   else if(x==='edcancel'){editM=null;render()}
   else if(x==='edsave'){saveDetails(m)}
+  else if(x==='psel'){pSel=m.id;pTab='overview';render();scrollTo(0,0)}
+  else if(x==='ptab'){pTab=b.dataset.t;render();scrollTo(0,0)}
+  else if(x==='pbench'){const cur=benchSel(m),k2=b.dataset.b;pBench[m.id]=cur.includes(k2)?cur.filter(y=>y!==k2):[...cur,k2];render()}
+  else if(x==='pidx'){pShowIdx=!pShowIdx;render()}
+  else if(x==='pdet'){pDetails=!pDetails;render()}
+  else if(x==='ddqstep'){dqStep[m.id]=Math.max(0,Math.min(DDQ.length,(dqStep[m.id]||0)+(+b.dataset.d)));render();scrollTo(0,0)}
+  else if(x==='ddqgo'){dqStep[m.id]=+b.dataset.i;render();scrollTo(0,0)}
   else if(x==='icpack'){icOpen=icOpen===m.id?null:m.id;render()}
   else if(x==='icai'){const out=$('#icai_'+m.id);const P=perfFor(m);if(!sample||!P)return;out.hidden=false;out.textContent='Drafting…';b.disabled=true;const ps=stats(P.port);try{await sample(`Draft a short investment committee commentary (about 180 words, plain text, no Markdown symbols, Australian spelling) for Marsh Investments on model v${P.mod.v} for ${m.name}. Use only these figures and say they are simulated for a demonstration: model 5-year return p.a. ${pct(ps.y5)}, objective CPI + ${P.cp}% ${pct(stats(P.B.cpi).y5)}, composite benchmark ${pct(stats(P.B.comp).y5)}, peer median ${pct(stats(P.B.peer).y5)} (${QN[quartile(P,60).q-1]} quartile), volatility ${pct(ps.vol)}, maximum drawdown ${pct(ps.dd)}, tracking error ${pct(te(P.port,P.B.comp))}. Allocation: ${P.mod.alloc.map(a=>a[0]+' '+a[1]+'%').join(', ')}. Rationale: ${P.mod.note||'none recorded'}. Cover performance against all three lenses even where unflattering, risk, and the decision sought.`,{onText:({text})=>{out.textContent=text}});commit({...m},'AI draft of IC commentary for model v'+P.mod.v,true)}catch(er){out.textContent=(er&&er.text)||'Couldn’t draft just now.'}finally{b.disabled=false}}
   else if(x==='pubver'){const ins=[...document.querySelectorAll(`.veredit input[type=number]`)];const alloc=ins.map(i=>[i.dataset.a,Math.round(+i.value*10)/10,i.dataset.r]);const sum=alloc.reduce((a,r)=>a+r[1],0);if(Math.abs(sum-100)>0.05){$('#vs_'+m.id).textContent='Weights total '+sum.toFixed(1)+'%. They must total 100%.';$('#vs_'+m.id).style.color='var(--red)';return}
@@ -1026,8 +1121,8 @@ const TOUR=[
  {h:'m-chesterfields-models',sel:'.bfig',t:'Three-lens benchmarking',x:'CPI-plus, a composite of recognised indices, and a peer quartile — side by side. That answers ASIC’s finding that 54% of SMA portfolios trailed their own benchmark.'},
  {h:'m-chesterfields-trading',sel:'.card',t:'Rebalancing you can see',x:'Drift against tolerance bands, the trade list to fix it, and each batch tracked through to platform settlement.'},
  {h:'m-finlinx-transition',sel:'.card',t:'Moving legacy portfolios without a tax shock',x:'Compares selling everything with in-specie transfer and staging sales around 30 June. It records the best-interests reasons for the switch.'},
- {h:'command',persona:'WP Invest',sel:'section.card',t:'What the adviser sees',x:'Bruce at WP Invest sees progress, what we need from him, his model versions, benchmarks and trades — never our margins or other partners.'},
- {h:'command',persona:'Oxlade Financial',sel:'[data-x=ddqsub]',t:'Due diligence done in the portal',x:'The partner completes the questionnaire online; flags go straight to Risk & Compliance.'},
+ {h:'command',persona:'WP Invest',sel:'.pp-steps',t:'What the adviser sees',x:'The adviser at WP Invest sees progress, what we need from them, their model versions, benchmarks and trades — never our margins or other partners.'},
+ {h:'command',persona:'Oxlade Financial',sel:'.pp-next',t:'Due diligence done in the portal',x:'The partner completes the questionnaire online; flags go straight to Risk & Compliance.'},
  {h:'ask',sel:'#askForm',t:'Ask the engine',x:'Plain-English questions answered from live records: “What’s holding up Futuro?” or “Summarise Chesterfields for Luke.”'},
  {h:'integrations',sel:'.card',t:'Connected, not another spreadsheet',x:'Status flows to MPOWER CRM, the platforms and the RE automatically. That’s what a spreadsheet can’t do.'}];
 let tourI=-1;
@@ -1035,7 +1130,7 @@ function tourShow(){
   document.querySelectorAll('.tour-hl').forEach(e=>e.classList.remove('tour-hl'));
   let box=$('#tour');if(tourI<0){if(box)box.remove();return}
   const st=TOUR[tourI];
-  const want=st.persona||'internal';if(persona!==want){persona=want;try{localStorage.setItem('oe_persona',persona)}catch(e){}}
+  const want=st.persona||'internal';if(persona!==want){persona=want;pTab='overview';pSel=null;try{localStorage.setItem('oe_persona',persona)}catch(e){}}
   if(location.hash.slice(1)!==st.h)location.hash=st.h;else render();
   if(!box){box=document.createElement('div');box.id='tour';box.setAttribute('role','dialog');box.setAttribute('aria-label','Presenter tour');document.body.append(box)}
   box.innerHTML=`<div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#a9b8f5"><span>Presenter tour</span><span class="mono">${tourI+1} / ${TOUR.length}</span></div><h3 class="serif" style="font-size:22px;font-weight:400;margin:6px 0 6px">${esc(st.t)}</h3><p style="margin:0;font-size:14.5px;line-height:1.5">${esc(st.x)}</p><div style="display:flex;gap:8px;margin-top:14px"><button class="btn ghost" id="tourBack" ${tourI?'':'disabled'} style="color:#fff;border-color:#3b4c99">Back</button><button class="btn blue" id="tourNext">${tourI===TOUR.length-1?'Finish':'Next'}</button><button class="btn ghost" id="tourEnd" style="color:#fff;border-color:#3b4c99;margin-left:auto">End</button></div>`;
@@ -1111,27 +1206,102 @@ function saveDetails(m){
   commit(nm,'Details edited: '+ch.join('; ').slice(0,400),false,true);
 }
 /* ---------- partner portal ---------- */
+/* ---------- partner portal: calm, one thing at a time ---------- */
+let pSel=null,pTab='overview',dqStep={},pShowIdx=false,pDetails=false,pBench={};
+const benchSel=m=>persona!=='internal'?(pBench[m.id]||['comp']):((m.bench&&m.bench.sel)||['comp','peer']);
+const PTABS=[['overview','Overview'],['portfolio','Portfolio'],['performance','Performance'],['documents','Documents']];
 function portalShell(){
-  $('#nav').innerHTML=`<a class="on">${ICON.pipeline}<span class="lbl">My onboardings</span></a>`;
-  const ms=mandates.filter(m=>m.partner===persona);
-  $('#mlist').innerHTML=ms.map(m=>`<a href="#p-${esc(m.id)}" onclick="event.preventDefault();document.getElementById('p-${esc(m.id)}').scrollIntoView({behavior:'smooth'})"><i class="dot ${status(m).k}"></i><span>${esc(m.name)}</span></a>`).join('');
-  $('#railfoot').innerHTML='<i class="live"></i>Partner portal preview';
-  $('#crumb').innerHTML='<b>Partner portal</b> · '+esc(persona);
+  $('#crumb').innerHTML='<span class="pp-brand">MARSH</span><span class="pp-crumb">Partner portal</span>';
+}
+function ppNext(m){
+  const d=m.ddq,lv=(m.models||[]).filter(v=>v.status==='Shared with adviser').pop();
+  if(d&&d.status==='Sent')return {t:'Complete the due-diligence questionnaire',s:'About 15 minutes. You can stop and come back at any time.',b:'Start',tab:'documents'};
+  if(lv)return {t:`Review your portfolio design (version ${lv.v})`,s:'Comment, ask for a change, or approve it.',b:'Review',tab:'portfolio'};
+  if(m.stage>=6)return {t:'Nothing needed from you right now',s:'Your portfolios are live. We’ll be in touch before each review.',b:null};
+  return {t:PASK[m.stage],s:'Your Marsh contact will be in touch about this step.',b:null};
+}
+const ppState=k=>[['Not started','pp-dim','○'],['In progress','pp-amb','●'],['Done','pp-ok','✓'],['Needs attention','pp-bad','!']][k||0];
+function ppOverview(m){
+  const n=ppNext(m),g=m.integ||{};
+  const done=STAGES.map((x,i)=>i<m.stage?{t:PSTAGE[i],d:((m.approvals||{})[i]||{}).at}:null).filter(Boolean).reverse().slice(0,4);
+  return `<div class="pp-card pp-next"><div><p class="pp-eyebrow">Your next step</p><h2>${esc(n.t)}</h2><p class="pp-muted">${esc(n.s)}</p></div>${n.b?`<button class="pp-btn" data-x="ptab" data-t="${n.tab}" data-m="${esc(m.id)}">${esc(n.b)}</button>`:''}</div>
+  <div class="pp-grid"><div class="pp-card"><h2>Set-up</h2>${CONN.filter(c=>c.ext).map(c=>{const s=ppState(g[c.k]);return `<div class="pp-row"><span>${esc(c.n.replace(' and confirmations','').replace('Holdings and data feed','Daily data feed'))}</span><span class="${s[1]}">${s[2]} ${s[0]}</span></div>`}).join('')}</div>
+   <div class="pp-card"><h2>Done so far</h2>${done.length?done.map(x=>`<div class="pp-row"><span>${esc(x.t)}</span><span class="pp-muted">${x.d?esc(fmtD(parseD(x.d))):'Complete'}</span></div>`).join(''):'<p class="pp-muted" style="margin-top:12px">Your first milestone is on its way.</p>'}</div></div>
+  <div class="pp-card pp-contact"><span class="av" style="width:44px;height:44px;font-size:15px">${esc(ini(m.owner))}</span><div><b>${esc(m.owner||'Marsh Investments')}</b><div class="pp-muted">Your contact at Marsh Investments</div></div></div>`;
+}
+function ppPortfolio(m){
+  const V=m.models||[],k=esc(m.id);
+  if(!V.length)return `<div class="pp-card"><h2>Your portfolio</h2><p class="pp-muted">Your portfolio design will appear here as soon as it’s ready for you to review.</p></div>`;
+  const v=selV[m.id]??V[V.length-1].v,cur=V.find(x=>x.v===v)||V[V.length-1],prev=V.find(x=>x.v===cur.v-1),mx=Math.max(...cur.alloc.map(a=>a[1]));
+  const th=comments.filter(c=>c.mid===m.id&&c.v===cur.v).sort((a,b)=>String(a.at).localeCompare(String(b.at)));
+  const stat=cur.status==='Shared with adviser'?'Ready for your review':cur.status==='Adviser approved'?'Approved':cur.status;
+  const mod=liveModel(m),act=m.actual||{},tl=m.tol||2,br=mod&&m.stage>=4?mod.alloc.filter(([a,t])=>Math.abs((act[a]??t)-t)>tl).length:0,lt=(m.trades||[]).slice(-1)[0];
+  return `<div class="pp-card"><div class="pp-head"><div><h2>Portfolio design</h2><p class="pp-muted">Version ${cur.v} · ${esc(stat)} · ${esc(fmtD(parseD(cur.at)))}</p></div>${V.length>1?`<div class="pp-seg pp-seg-sm">${V.map(x=>`<button class="${x.v===cur.v?'on':''}" data-x="selv" data-m="${k}" data-v="${x.v}">v${x.v}</button>`).join('')}</div>`:''}</div>
+   <div class="pp-alloc">${cur.alloc.map(([a,w])=>{const p=prev&&prev.alloc.find(x=>x[0]===a);const d=p?+(w-p[1]).toFixed(1):0;return `<div class="pp-arow"><span>${esc(a)}</span><div class="pp-bar"><i style="width:${(w/mx*100).toFixed(1)}%"></i></div><b>${w}%</b><em>${d?(d>0?'+':'')+d:''}</em></div>`}).join('')}</div>
+   ${cur.note?`<p class="pp-note"><b>What changed.</b> ${esc(cur.note)}</p>`:''}
+   ${cur.status==='Shared with adviser'?`<div style="margin-top:20px"><button class="pp-btn" data-x="apprmodel" data-m="${k}" data-v="${cur.v}">Approve this design</button></div>`:''}</div>
+  <div class="pp-card"><h2>Your feedback</h2>${th.length?th.map(c=>`<div class="pp-msg ${c.side==='partner'?'me':''}"><div>${esc(c.text)}</div><small>${esc(c.side==='partner'?'You':'Marsh Investments')}${c.kind!=='Comment'?' · '+esc(c.kind):''}${c.asset&&c.asset!=='Whole model'?' · '+esc(c.asset):''} · ${esc(fmtS(c.at))}</small></div>`).join(''):'<p class="pp-muted">Anything you’d like changed? Tell us here and the investment team will reply.</p>'}
+   <textarea class="cbox pp-input" id="txt_${k}" rows="3" placeholder="Write a comment…"></textarea>
+   <div class="pp-compose"><select id="kind_${k}" class="pp-select" aria-label="Type"><option>Comment</option><option>Change request</option></select><select id="ass_${k}" class="pp-select" aria-label="About"><option>Whole model</option>${cur.alloc.map(a=>`<option>${esc(a[0])}</option>`).join('')}</select><button class="pp-btn" data-x="post" data-m="${k}" data-v="${cur.v}">Send</button></div></div>
+  ${m.stage>=4&&mod?`<div class="pp-card"><h2>Trading</h2><div class="pp-row"><span>Your portfolios against their ranges</span><span class="${br?'pp-amb':'pp-ok'}">${br?'● '+br+' outside range':'✓ All within range'}</span></div>${lt?`<div class="pp-row"><span>Latest rebalance</span><span>${esc(lt.status)}</span></div>`:''}</div>`:''}`;
+}
+function ppPerformance(m){
+  const P=perfFor(m),k=esc(m.id);
+  if(!P)return `<div class="pp-card"><h2>Performance</h2><p class="pp-muted">Performance appears once your portfolio design is agreed.</p></div>`;
+  const ps=stats(P.port),ob=stats(P.B.cpi),q=quartile(P,60),sel=benchSel(m);
+  const rows=[['Your model',P.port],['CPI + '+P.cp+'% objective',P.B.cpi],...BENCH.filter(b=>sel.includes(b.k)).map(b=>[b.n,P.B[b.k]])];
+  return `<div class="pp-card"><h2>How the model has performed</h2><p class="pp-muted">Five years to ${fmtD(P.S.dates[P.S.months])}, after fees</p>
+   <div class="pp-stats"><div class="pp-stat"><b>${pct(ps.y5)}</b><span>a year</span></div><div class="pp-stat"><b class="${ps.y5>=ob.y5?'pp-ok':'pp-bad'}">${pp(ps.y5-ob.y5)}</b><span>versus CPI + ${P.cp}%</span></div><div class="pp-stat"><b>${QN[q.q-1]}</b><span>quartile of peers</span></div></div>
+   <div class="fig bfig" id="bfig_${k}" style="height:260px;margin-top:20px"></div>
+   <div class="pp-links"><button class="pp-link" data-x="pidx" data-m="${k}">${pShowIdx?'Hide comparisons':'Compare with an index'}</button><button class="pp-link" data-x="pdet" data-m="${k}">${pDetails?'Hide details':'Show details'}</button></div>
+   ${pShowIdx?`<div class="pp-chips">${BENCH.map(b=>`<button class="${sel.includes(b.k)?'on':''}" data-x="pbench" data-m="${k}" data-b="${b.k}" aria-pressed="${sel.includes(b.k)}">${esc(b.n)}</button>`).join('')}</div>`:''}
+   ${pDetails?`<div class="scroll"><table class="tbl mono" style="margin-top:12px"><thead><tr><th style="font-family:inherit">Series</th><th>1 yr</th><th>3 yrs p.a.</th><th>5 yrs p.a.</th></tr></thead><tbody>${rows.map(([n,r])=>{const s=stats(r);return `<tr><td style="font-family:inherit">${esc(n)}</td><td>${pct(s.y1)}</td><td>${pct(s.y3)}</td><td>${pct(s.y5)}</td></tr>`}).join('')}</tbody></table></div>`:''}
+   <p class="pp-foot">Model returns after fees; your clients’ own returns will differ. Figures in this preview are simulated.</p></div>`;
+}
+function ppField(m,[id,l,t]){
+  const a=(m.ddq||{}).a||{},k=esc(m.id),v=a[id]??'';
+  const yn=(fid,val)=>`<div class="pp-yn">${['Yes','No'].map(o=>`<label><input type="radio" name="yn_${k}_${fid}" data-dq="${fid}" data-m="${k}" value="${o}" ${val===o?'checked':''}><span>${o}</span></label>`).join('')}</div>`;
+  if(t==='ynd')return `<div class="pp-q"><p>${esc(l)}</p>${yn(id,v)}<input class="pp-input" type="text" data-dq="${id}_d" data-m="${k}" value="${esc(a[id+'_d']??'')}" placeholder="Details (optional)"></div>`;
+  if(t==='pi')return `<div class="pp-q"><p>${esc(l)}</p><div class="pp-compose" style="margin-top:0"><input class="pp-input" type="number" min="0" step="0.5" data-dq="pi_lim" data-m="${k}" value="${esc(a.pi_lim??'')}" placeholder="Limit per claim ($m)" style="max-width:220px"><span class="pp-muted">Covers AFCA awards?</span>${yn('pi_afca',a.pi_afca)}</div><input class="pp-input" type="text" data-dq="pi_d" data-m="${k}" value="${esc(a.pi_d??'')}" placeholder="Insurer, aggregate limit, excess"></div>`;
+  return `<div class="pp-q"><p>${esc(l)}</p><input class="pp-input" type="text" data-dq="${id}" data-m="${k}" value="${esc(v)}"></div>`;
+}
+function ppDocuments(m){
+  const d=m.ddq,k=esc(m.id),sg=m.sign||{};
+  let out='';
+  if(d&&d.status==='Sent'){
+    const st=Math.min(dqStep[m.id]||0,DDQ.length),a=d.a||{},filled=DDQ_Q.filter(q=>ddqAnswered(q,a)).length;
+    if(st<DDQ.length){const [g,qs]=DDQ[st];const secDone=qs.every(q=>ddqAnswered(q,a));
+      out+=`<div class="pp-card"><p class="pp-eyebrow">Due-diligence questionnaire · Section ${st+1} of ${DDQ.length}</p><h2>${esc(g.replace(/^[A-G]\. /,''))}</h2><div class="pp-bar" style="margin:14px 0 6px"><i style="width:${filled/DDQ_N*100}%"></i></div><p class="pp-muted">${filled} of ${DDQ_N} answered · your answers save as you go</p>${qs.map(q=>ppField(m,q)).join('')}
+       <div class="pp-nav">${st?`<button class="pp-btn sec" data-x="ddqstep" data-d="-1" data-m="${k}">Back</button>`:'<span></span>'}<button class="pp-btn" data-x="ddqstep" data-d="1" data-m="${k}">${st===DDQ.length-1?'Review and sign':'Next'}${secDone?'':' '}</button></div></div>`}
+    else{const left=DDQ_N-filled,ok=!left&&a.att==='Yes'&&String(a.att_name||'').trim();
+      out+=`<div class="pp-card"><p class="pp-eyebrow">Due-diligence questionnaire · Sign and submit</p><h2>${left?left+' question'+(left>1?'s':'')+' still to answer':'All questions answered'}</h2>${left?`<p class="pp-muted">${DDQ.map(([g,qs],i)=>{const n=qs.filter(q=>!ddqAnswered(q,a)).length;return n?`<button class="pp-link" data-x="ddqgo" data-i="${i}" data-m="${k}">${esc(g.replace(/^[A-G]\. /,''))}: ${n} left</button>`:''}).filter(Boolean).join('<br>')}</p>`:''}
+       <p style="margin:16px 0 8px">I confirm these answers are accurate and complete to the best of my knowledge, and I will tell Marsh Investments promptly if anything material changes.</p>
+       <label class="pp-check"><input type="checkbox" data-dq="att" data-m="${k}" ${a.att==='Yes'?'checked':''}> I agree</label>
+       <input class="pp-input" type="text" data-dq="att_name" data-m="${k}" value="${esc(a.att_name??'')}" placeholder="Type your full name to sign">
+       <div class="pp-nav"><button class="pp-btn sec" data-x="ddqstep" data-d="-1" data-m="${k}">Back</button><button class="pp-btn" data-x="ddqsub" data-m="${k}" ${ok?'':'disabled'}>Sign and submit</button></div></div>`}
+  }else if(d&&(d.status==='Submitted'||d.status==='Reviewed')){
+    out+=`<div class="pp-card"><h2>Due-diligence questionnaire</h2><div class="pp-row"><span>${d.status==='Reviewed'?'Reviewed by Marsh':'Submitted, with Marsh for review'}</span><span class="pp-ok">✓ ${d.attest?'Signed by '+esc(d.attest.name):'Submitted'}</span></div></div>`;
+  }
+  const docs=Object.entries(sg);
+  out+=`<div class="pp-card"><h2>Agreements</h2>${docs.length?docs.map(([key,v])=>`<div class="pp-row"><span>${esc(docName(m,key))}</span><span class="${v.s==='Signed'?'pp-ok':'pp-amb'}">${v.s==='Signed'?'✓ Signed':'● Waiting for signature'}</span></div>`).join(''):'<p class="pp-muted">Agreements will appear here when they’re ready to sign.</p>'}</div>`;
+  return out;
 }
 function portal(p){
   const ms=mandates.filter(m=>m.partner===p);
-  const contact=ms.find(m=>m.contact)?.contact;
-  return `<p class="banner">Preview of what ${esc(p)} sees. Commercials, internal notes and other partners are hidden. In production, partners sign in with Microsoft Entra ID guest access and see only their own mandates.</p>
-  <div class="vh"><div><h1 class="serif">Welcome${contact?', '+esc(contact.split(' ')[0]):''}</h1><p>Where your onboarding with Marsh Investments is up to, what happens next, and anything we need from you.</p></div></div>
-  ${ms.map(m=>{const s=status(m),g=m.integ||{};const ms2=STAGES.map((x,i)=>i<m.stage?{t:PSTAGE[i]+' complete',d:((m.approvals||{})[i]||{}).at}:null).filter(Boolean).reverse();
-   return `<section class="card" id="p-${esc(m.id)}" style="margin-bottom:16px"><div class="mh"><div><h2 class="serif" style="font-size:28px">${esc(m.name)}</h2><div class="meta"><span class="pill gray">${esc(m.type)}</span><span class="pill ${m.stage>=6?'ok':s.late?'late':'ok'}">${m.stage>=6?'Live':s.late?'Running behind plan':'On track'}</span></div></div><div style="text-align:right"><div style="font-size:12.5px;color:var(--soft)">Expected go-live</div><div class="bigfig" style="font-size:30px">${esc(fmtD(projGo(m)))}</div></div></div>
-    <div class="stepper">${PSTAGE.map((x,i)=>`<div class="st ${i<m.stage?'done':i===m.stage?'cur':''}"><span class="k">${i<m.stage?'✓':i+1}</span>${esc(x)}</div>`).join('')}</div>
-    <div class="grid g2" style="margin-top:18px"><div><h3>What we need from you</h3>${m.stage<6?`<div class="callout" style="margin-top:8px;display:flex;gap:12px;align-items:flex-start"><span class="av" style="background:var(--blue)">!</span><div><b>${esc(PASK[m.stage])}</b><div style="font-size:12.5px;color:var(--soft)">Needed for: ${esc(PSTAGE[m.stage])}</div></div></div>`:'<p style="color:var(--soft)">Nothing outstanding.</p>'}
-     <h3 style="margin-top:18px">Set-up progress</h3><ul class="feed">${CONN.filter(c=>c.ext).map(c=>{const x=ISTAT[g[c.k]||0];return `<li><span class="dot" style="margin-top:7px;background:var(--${x[1]==='ok'?'green':x[1]==='late'?'amber':x[1]==='vlate'?'red':'line'})"></span><div style="display:flex;justify-content:space-between;gap:10px"><span>${esc(c.n)}</span><span class="pill ${x[1]}">${x[0]}</span></div></li>`}).join('')}</ul></div>
-     <div><h3>Milestones</h3><ul class="feed">${ms2.map(x=>`<li><span class="av" style="background:var(--green)">✓</span><div>${esc(x.t)}<small>${x.d?esc(fmtS(x.d)):'Before portal launch'}</small></div></li>`).join('')||'<li><span></span><div style="color:var(--soft)">Your first milestone is on its way.</div></li>'}</ul>
-     <h3 style="margin-top:18px">Your Marsh contact</h3><div style="display:flex;gap:10px;align-items:center;margin-top:8px"><span class="av" style="width:34px;height:34px">${esc(ini(m.owner))}</span><div><b>${esc(m.owner||'Marsh Investments')}</b><div style="font-size:12.5px;color:var(--soft)">Relationship lead, Marsh Investments</div></div></div></div></div></section>${m.ddq&&m.ddq.status!=='Not sent'&&m.ddq.status!=='Reviewed'?`<div style="margin:-4px 0 16px">${ddqPanel(m,'partner')}</div>`:''}${(m.models||[]).length?`<div style="margin:-4px 0 16px">${modelPanel(m,'partner')}${benchPanel(m,'partner')}</div>${m.stage>=4?`<div style="margin:0 0 24px">${tradePanel(m,'partner')}</div>`:''}`:''}`}).join('')||'<div class="empty">No onboardings for this partner yet.</div>'}`;
+  if(!ms.length)return `<div class="pp"><h1 class="pp-title">No onboardings yet</h1><p class="pp-sub">When Marsh starts an onboarding with you, it will appear here.</p></div>`;
+  if(!pSel||!ms.some(m=>m.id===pSel))pSel=ms[0].id;
+  const m=ms.find(x=>x.id===pSel),s=status(m),first=m.contact?String(m.contact).split(' ')[0]:'';
+  const tabs=PTABS.map(([t,n])=>`<button class="${pTab===t?'on':''}" data-x="ptab" data-t="${t}" data-m="${esc(m.id)}">${n}</button>`).join('');
+  const body={overview:ppOverview,portfolio:ppPortfolio,performance:ppPerformance,documents:ppDocuments}[pTab]||ppOverview;
+  return `<div class="pp">${ms.length>1?`<div class="pp-seg pp-seg-sm" style="margin:4px 0 20px">${ms.map(x=>`<button class="${x.id===m.id?'on':''}" data-x="psel" data-m="${esc(x.id)}">${esc(x.name)}</button>`).join('')}</div>`:''}
+   <p class="pp-hello">Hello${first?', '+esc(first):''}</p>
+   <h1 class="pp-title">${esc(m.name)}</h1>
+   <p class="pp-sub">${m.stage>=6?'Live.':s.late?'A little behind plan.':'On track.'} ${m.stage>=6?'':'Expected to go live <b>'+esc(fmtD(projGo(m)))+'</b>.'}</p>
+   <div class="pp-steps">${PSTAGE.map((x,i)=>`<div class="pp-step ${i<m.stage?'done':i===m.stage?'cur':''}"><i></i><span>${esc(x)}</span></div>`).join('')}</div>
+   <div class="pp-seg" role="tablist">${tabs}</div>
+   ${body(m)}
+   <p class="pp-foot" style="text-align:center;margin-top:28px">Preview of the partner portal. You see only your own onboardings; Marsh’s internal notes and commercial terms are never shown here.</p></div>`;
 }
-function approve(m){if(m.stage>=6||!status(m).ready)return;const a={...(m.approvals||{})};a[m.stage]={at:stamp(),by:myId};commit({...m,approvals:a,stage:m.stage+1},'Gate approved: '+STAGES[m.stage].gate,false,true)}
 
 /* ---------- save / audit ---------- */
 function commit(m,txt,ai,toastIt){
@@ -1252,7 +1422,7 @@ const SEED=[
 function seed(){SEED.forEach(s=>{const m=JSON.parse(JSON.stringify(s));const i=mandates.findIndex(x=>x.id===m.id);if(i<0){mandates.push(m);if(db){const b={...m};delete b.id;db.collection('mandates').doc(m.id).set(b).catch(()=>{})}}});render();toast('Current pipeline loaded')}
 
 $('#presentBtn').onclick=()=>{tourI=0;tourShow()};
-$('#persona').onchange=e=>{persona=e.target.value;try{localStorage.setItem('oe_persona',persona)}catch(x){}render();scrollTo(0,0)};
+$('#persona').onchange=e=>{persona=e.target.value;pTab='overview';pSel=null;try{localStorage.setItem('oe_persona',persona)}catch(x){}render();scrollTo(0,0)};
 $('#q').oninput=e=>{q=e.target.value.trim().toLowerCase();render()};
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 render();
@@ -1268,7 +1438,7 @@ function apiDb(base,pollS){
     onSnapshot:(cb,err)=>{subs[name]={cb,err};refresh(name);const t=setInterval(()=>refresh(name),Math.max(5,pollS||15)*1000);return ()=>clearInterval(t)}}),
    refreshAll:()=>Object.keys(subs).forEach(refresh)};
 }
-const busy=()=>{const ae=document.activeElement;return ae&&ae.closest&&ae.closest('#wform,#inText,#cText,#q,.cbox,.veredit,#askIn,[data-dq],[data-th],.edform')};
+const busy=()=>{const ae=document.activeElement;return ae&&ae.closest&&ae.closest('#wform,#inText,#cText,#q,.cbox,.veredit,#askIn,[data-dq],[data-th],.edform,.pp-input')};
 function subscribe(){
   db.collection('mandates').onSnapshot(snap=>{
     mandates=snap.docs.map(s=>({id:s.id,...s.data()})).sort((a,b)=>String(a.goLive).localeCompare(String(b.goLive)));
@@ -1291,6 +1461,6 @@ async function boot(){
   C.use('user').then(async u=>{userApi=u;if(u){try{myId=await u.id()}catch(e){}resolveNames()}}).catch(()=>{});
 }
 boot();
-async function resolveNames(){if(!userApi||!userApi.profiles)return;const ids=[...new Set(mandates.flatMap(m=>[...(m.audit||[]).map(e=>e.by),...Object.values(m.approvals||{}).map(a=>a&&a.by)]).filter(Boolean))].filter(id=>!(id in names));if(!ids.length)return;try{const ps=await userApi.profiles(ids);ids.forEach(id=>{names[id]=(ps[id]&&ps[id].name)||'A colleague'});const ae=document.activeElement;if(!(ae&&ae.closest&&ae.closest('#wform,#inText,#cText,#q,.cbox,.veredit,#askIn,[data-dq],[data-th],.edform')))render()}catch(e){}}
+async function resolveNames(){if(!userApi||!userApi.profiles)return;const ids=[...new Set(mandates.flatMap(m=>[...(m.audit||[]).map(e=>e.by),...Object.values(m.approvals||{}).map(a=>a&&a.by)]).filter(Boolean))].filter(id=>!(id in names));if(!ids.length)return;try{const ps=await userApi.profiles(ids);ids.forEach(id=>{names[id]=(ps[id]&&ps[id].name)||'A colleague'});const ae=document.activeElement;if(!(ae&&ae.closest&&ae.closest('#wform,#inText,#cText,#q,.cbox,.veredit,#askIn,[data-dq],[data-th],.edform,.pp-input')))render()}catch(e){}}
 }
 </script>
