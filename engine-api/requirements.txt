@@ -1,0 +1,14 @@
+# Runtime dependencies (pinned; versions tested 16 Dec 2026). Licences: see docs/VETTING.md.
+fastapi==0.168.1
+starlette==1.7.0
+uvicorn[standard]==0.54.0
+pydantic==2.13.5
+pydantic-settings==2.16.4
+SQLAlchemy==2.1.10
+psycopg[binary]==3.3.10
+httpx==0.29.0
+msal==1.40.0
+PyJWT[crypto]==2.15.0
+cryptography==50.0.1
+PyYAML==6.0.3
+tzdata==2026.6

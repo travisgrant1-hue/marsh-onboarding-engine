@@ -1,0 +1,27 @@
+[project]
+name = "marsh-onboarding-engine-api"
+version = "1.0.0"
+description = "Group Onboarding Engine API for Marsh Investments (Australia), integrated with MPOWER (Dynamics 365)"
+requires-python = ">=3.12"
+license = { text = "Proprietary - prepared for Marsh Investments; no licence granted" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py312"
+extend-exclude = ["web"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "N", "BLE"]
+ignore = [
+  "B008",   # FastAPI's Depends()/Query() in defaults is the documented pattern
+  "S101",   # assert is fine in tests and for start-up invariants
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "N", "E501"]
+"app/schemas.py" = ["N815"]   # JSON field names match the beta's camelCase contract

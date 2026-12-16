@@ -1,0 +1,120 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Marsh Investments Group Onboarding Engine API",
+    "version": "1.0.0-draft",
+    "description": "Proposed v1 API for the Group Onboarding Engine. Used by MPOWER CRM (Microsoft 365 / Dynamics 365), the partner portal and platform / RE connectors. Draft for discussion, December 2026."
+  },
+  "servers": [{ "url": "https://api.marsh-onboarding.example/v1", "description": "Placeholder host" }],
+  "security": [{ "entraId": [] }],
+  "tags": [
+    { "name": "Mandates" }, { "name": "Gates" }, { "name": "Documents" }, { "name": "Integrations" }, { "name": "Portal" }
+  ],
+  "paths": {
+    "/mandates": {
+      "get": {
+        "tags": ["Mandates"], "summary": "List mandates",
+        "parameters": [
+          { "name": "partner", "in": "query", "schema": { "type": "string" } },
+          { "name": "stage", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 7 } },
+          { "name": "status", "in": "query", "schema": { "type": "string", "enum": ["on_track", "behind_plan", "ready_for_gate", "live"] } }
+        ],
+        "security": [{ "entraId": ["onboarding.read"] }],
+        "responses": { "200": { "description": "Mandates", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/MandateSummary" } } } } } }
+      },
+      "post": {
+        "tags": ["Mandates"], "summary": "Create a mandate from intake",
+        "security": [{ "entraId": ["onboarding.write"] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/MandateCreate" } } } },
+        "responses": { "201": { "description": "Created", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Mandate" } } } } }
+      }
+    },
+    "/mandates/{id}": {
+      "get": {
+        "tags": ["Mandates"], "summary": "Full mandate record (internal)",
+        "parameters": [{ "$ref": "#/components/parameters/id" }],
+        "security": [{ "entraId": ["onboarding.read"] }],
+        "responses": { "200": { "description": "Mandate", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Mandate" } } } }, "404": { "$ref": "#/components/responses/NotFound" } }
+      }
+    },
+    "/mandates/{id}/status": {
+      "get": {
+        "tags": ["Portal"], "summary": "Partner-safe progress summary (no commercials)",
+        "parameters": [{ "$ref": "#/components/parameters/id" }],
+        "security": [{ "entraId": ["portal.read"] }],
+        "responses": { "200": { "description": "Status", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PartnerStatus" } } } }, "404": { "$ref": "#/components/responses/NotFound" } }
+      }
+    },
+    "/mandates/{id}/plan": {
+      "get": {
+        "tags": ["Mandates"], "summary": "Stage dates, critical path and projected go-live",
+        "parameters": [{ "$ref": "#/components/parameters/id" }],
+        "security": [{ "entraId": ["onboarding.read"] }],
+        "responses": { "200": { "description": "Plan", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Plan" } } } } }
+      }
+    },
+    "/mandates/{id}/gates/{stage}/approve": {
+      "post": {
+        "tags": ["Gates"], "summary": "Approve the current gate",
+        "parameters": [{ "$ref": "#/components/parameters/id" }, { "name": "stage", "in": "path", "required": true, "schema": { "type": "integer", "minimum": 1, "maximum": 6 } }],
+        "security": [{ "entraId": ["gates.approve"] }],
+        "requestBody": { "content": { "application/json": { "schema": { "type": "object", "properties": { "note": { "type": "string" }, "evidenceDocumentIds": { "type": "array", "items": { "type": "string" } } } } } } },
+        "responses": {
+          "200": { "description": "Approved; emits gate.approved", "content": { "application/json": { "schema": { "type": "object", "properties": { "approved": { "type": "string" }, "newStage": { "type": "integer" } } } } } },
+          "409": { "description": "Gate not ready (checklist incomplete) or not the current stage", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } }
+        }
+      }
+    },
+    "/mandates/{id}/documents/{kind}": {
+      "patch": {
+        "tags": ["Documents"], "summary": "Update a document's status",
+        "parameters": [{ "$ref": "#/components/parameters/id" }, { "name": "kind", "in": "path", "required": true, "schema": { "type": "string", "enum": ["brief", "plan", "proj", "dd", "term", "agree", "sla", "spec", "iac", "setup", "trans", "comms", "update"] } }],
+        "security": [{ "entraId": ["onboarding.write"] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "required": ["status"], "properties": { "status": { "type": "string", "enum": ["not_started", "drafting", "with_legal", "complete", "executed"] }, "location": { "type": "string", "format": "uri" } } } } } },
+        "responses": { "200": { "description": "Updated; emits document.status_changed" } }
+      }
+    },
+    "/mandates/{id}/integrations/{system}": {
+      "put": {
+        "tags": ["Integrations"], "summary": "Update an integration status (used by platform, RE and feed connectors)",
+        "parameters": [{ "$ref": "#/components/parameters/id" }, { "name": "system", "in": "path", "required": true, "schema": { "type": "string", "enum": ["crm", "platform", "re", "feed", "docs", "asic"] } }],
+        "security": [{ "entraId": ["integrations.write"] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "required": ["status"], "properties": { "status": { "type": "string", "enum": ["not_started", "in_progress", "connected", "blocked"] }, "detail": { "type": "string" }, "externalRef": { "type": "string" } } } } } },
+        "responses": { "200": { "description": "Updated; emits integration.status_changed" } }
+      }
+    },
+    "/crm/sync/{id}": {
+      "post": {
+        "tags": ["Integrations"], "summary": "Push the mandate to MPOWER CRM (Dataverse opportunity)",
+        "parameters": [{ "$ref": "#/components/parameters/id" }],
+        "security": [{ "entraId": ["onboarding.write"] }],
+        "responses": { "202": { "description": "Accepted; forwarded to MPOWER CRM", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CrmOpportunityUpdate" } } } } }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "entraId": {
+        "type": "oauth2",
+        "description": "Microsoft Entra ID. Partners use B2B guest accounts and receive portal.read only, limited to their own mandates.",
+        "flows": {
+          "clientCredentials": { "tokenUrl": "https://login.microsoftonline.com/{tenant}/oauth2/v2.0/token", "scopes": { "onboarding.read": "Read mandates", "onboarding.write": "Create and update mandates", "gates.approve": "Approve gates", "integrations.write": "Connector status updates", "portal.read": "Partner-safe status" } },
+          "authorizationCode": { "authorizationUrl": "https://login.microsoftonline.com/{tenant}/oauth2/v2.0/authorize", "tokenUrl": "https://login.microsoftonline.com/{tenant}/oauth2/v2.0/token", "scopes": { "portal.read": "Partner-safe status", "onboarding.read": "Read mandates", "gates.approve": "Approve gates" } }
+        }
+      }
+    },
+    "parameters": { "id": { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } } },
+    "responses": { "NotFound": { "description": "Not found or not visible to this caller", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } } },
+    "schemas": {
+      "MandateType": { "type": "string", "enum": ["Bespoke SMA", "Bespoke SMA via MDA", "Off-the-shelf SMA", "IMA", "Wholesale IMA"] },
+      "MandateSummary": { "type": "object", "properties": { "id": { "type": "string" }, "name": { "type": "string" }, "partner": { "type": "string" }, "type": { "$ref": "#/components/schemas/MandateType" }, "stage": { "type": "integer" }, "status": { "type": "string" }, "projectedGoLive": { "type": "string", "format": "date" } } },
+      "MandateCreate": { "type": "object", "required": ["name", "type", "targetGoLive"], "properties": { "name": { "type": "string" }, "partner": { "type": "string" }, "location": { "type": "string" }, "licensee": { "type": "string" }, "type": { "$ref": "#/components/schemas/MandateType" }, "platform": { "type": "string" }, "fuaMillions": { "type": "number" }, "marginBps": { "type": "number" }, "targetGoLive": { "type": "string", "format": "date" }, "sourceText": { "type": "string", "description": "Original email or note, kept for audit when AI intake is used" } } },
+      "Mandate": { "allOf": [{ "$ref": "#/components/schemas/MandateCreate" }, { "type": "object", "properties": { "id": { "type": "string" }, "stage": { "type": "integer", "minimum": 1, "maximum": 7 }, "projectedGoLive": { "type": "string", "format": "date" }, "annualRevenue": { "type": "number", "description": "fuaMillions x marginBps x 100 (AUD)" }, "checks": { "type": "object" }, "approvals": { "type": "object" }, "documents": { "type": "object" }, "integrations": { "type": "object" }, "ownerId": { "type": "string" } } }] },
+      "PartnerStatus": { "type": "object", "description": "No margin, revenue or internal notes.", "properties": { "id": { "type": "string" }, "name": { "type": "string" }, "stage": { "type": "object", "properties": { "number": { "type": "integer" }, "name": { "type": "string" } } }, "status": { "type": "string", "enum": ["on_track", "behind_plan", "live"] }, "expectedGoLive": { "type": "string", "format": "date" }, "waitingOn": { "type": "object", "nullable": true, "properties": { "party": { "type": "string" }, "action": { "type": "string" } } }, "integrations": { "type": "object", "additionalProperties": { "type": "string" } }, "contact": { "type": "string" } } },
+      "Plan": { "type": "object", "properties": { "targetGoLive": { "type": "string", "format": "date" }, "projectedGoLive": { "type": "string", "format": "date" }, "criticalPath": { "type": "array", "items": { "type": "string" } }, "floatWeeks": { "type": "number" }, "stages": { "type": "array", "items": { "type": "object", "properties": { "stage": { "type": "integer" }, "name": { "type": "string" }, "plannedStart": { "type": "string", "format": "date" }, "plannedFinish": { "type": "string", "format": "date" }, "gate": { "type": "string" }, "gateOwner": { "type": "string" } } } } } },
+      "CrmOpportunityUpdate": { "type": "object", "description": "Dataverse Web API PATCH to the MPOWER CRM opportunity. mi_ columns are illustrative custom fields to agree with the MPOWER CRM team.", "properties": { "estimatedvalue": { "type": "number" }, "mi_onboardingstage": { "type": "integer" }, "mi_onboardingstagename": { "type": "string" }, "mi_gatestatus": { "type": "string" }, "mi_lastgateapproved": { "type": "string" }, "mi_targetgolive": { "type": "string", "format": "date" }, "mi_projectedgolive": { "type": "string", "format": "date" }, "mi_fuamillions": { "type": "number" }, "mi_marginbps": { "type": "number" }, "mi_onboardingurl": { "type": "string" } } },
+      "Event": { "type": "object", "properties": { "event": { "type": "string", "enum": ["mandate.created", "gate.approved", "gate.returned", "document.status_changed", "plan.slipped", "integration.status_changed", "mandate.live"] }, "mandateId": { "type": "string" }, "at": { "type": "string", "format": "date-time" }, "data": { "type": "object" } } },
+      "Error": { "type": "object", "properties": { "error": { "type": "string" }, "message": { "type": "string" }, "outstanding": { "type": "array", "items": { "type": "string" } } } }
+    }
+  }
+}

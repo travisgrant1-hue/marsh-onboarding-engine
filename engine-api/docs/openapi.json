@@ -1,0 +1,1919 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Marsh Investments Group Onboarding Engine API",
+    "description": "\nAPI for the **Group Onboarding Engine** (Marsh Investments, Australia).\n\n* **MPOWER** (Marsh's Microsoft 365 / Dynamics 365 CRM) is the source of truth for pipeline and\n  revenue fields; the engine owns the onboarding workflow (stages, gates, documents, models, trades).\n* Authentication: Microsoft Entra ID bearer tokens. Permissions: `onboarding.read`, `onboarding.write`,\n  `gates.approve`, `integrations.write`, `portal.read` (partners: own mandates only, partner-safe views).\n* Stage numbering: mandate documents store a **0-based** `stage` (0..6) exactly as the web UI does;\n  API paths and summaries use **1-based** stage numbers (1..7).\n* Units: FUA in $ millions; margin in basis points; revenue in $k p.a. (FUA × bps / 10).\n",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api-config.json": {
+      "get": {
+        "tags": [
+          "Front end"
+        ],
+        "summary": "Tells the web UI to run in API mode (no auth: needed before sign-in)",
+        "operationId": "api_config_api_config_json_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiConfig"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/meta": {
+      "get": {
+        "tags": [
+          "Front end"
+        ],
+        "summary": "Data source, last MPOWER sync, mode",
+        "operationId": "meta_v1_meta_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Meta"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/comments": {
+      "get": {
+        "tags": [
+          "Comments"
+        ],
+        "summary": "List model-room comments",
+        "operationId": "list_comments_v1_comments_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "type": "array",
+                  "title": "Response List Comments V1 Comments Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/comments/{comment_id}": {
+      "put": {
+        "tags": [
+          "Comments"
+        ],
+        "summary": "Create or replace a comment",
+        "operationId": "put_comment_v1_comments__comment_id__put",
+        "parameters": [
+          {
+            "name": "comment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,63}$",
+              "title": "Comment Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommentDoc"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Put Comment V1 Comments  Comment Id  Put"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pipeline/summary": {
+      "get": {
+        "tags": [
+          "Pipeline"
+        ],
+        "summary": "Pipeline count, FUA in flight, revenue once live, stage-weighted pipeline, revenue at risk",
+        "operationId": "summary_v1_pipeline_summary_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Summary V1 Pipeline Summary Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sync/mpower": {
+      "post": {
+        "tags": [
+          "MPOWER"
+        ],
+        "summary": "Run an MPOWER sync now; returns the sync-run summary",
+        "operationId": "sync_now_v1_sync_mpower_post",
+        "parameters": [
+          {
+            "name": "dryRun",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Override MPOWER_DRY_RUN for this run",
+              "title": "Dryrun"
+            },
+            "description": "Override MPOWER_DRY_RUN for this run"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Sync Now V1 Sync Mpower Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sync/runs": {
+      "get": {
+        "tags": [
+          "MPOWER"
+        ],
+        "summary": "Recent sync runs (newest first)",
+        "operationId": "sync_runs_v1_sync_runs_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "title": "Response Sync Runs V1 Sync Runs Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/crm/sync/{mandate_id}": {
+      "post": {
+        "tags": [
+          "MPOWER"
+        ],
+        "summary": "Push one mandate's onboarding fields to its MPOWER opportunity (write-back)",
+        "operationId": "crm_push_v1_crm_sync__mandate_id__post",
+        "parameters": [
+          {
+            "name": "mandate_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,63}$",
+              "title": "Mandate Id"
+            }
+          },
+          {
+            "name": "dryRun",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Dryrun"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health/live": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Liveness: the process is up",
+        "operationId": "live_health_live_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Live Health Live Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Readiness: the database answers",
+        "operationId": "ready_health_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/mandates": {
+      "get": {
+        "tags": [
+          "Mandates"
+        ],
+        "summary": "List mandates (full documents; partner callers get partner-safe status)",
+        "operationId": "list_mandates_v1_mandates_get",
+        "parameters": [
+          {
+            "name": "partner",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 300
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Partner"
+            }
+          },
+          {
+            "name": "stage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 7,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "1-based stage",
+              "title": "Stage"
+            },
+            "description": "1-based stage"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "on_track",
+                    "behind_plan",
+                    "ready_for_gate",
+                    "live"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "title": "Response List Mandates V1 Mandates Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Mandates"
+        ],
+        "summary": "Create a mandate from intake (published v1 shape)",
+        "operationId": "create_mandate_v1_mandates_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MandateCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Create Mandate V1 Mandates Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/mandates/{mandate_id}": {
+      "get": {
+        "tags": [
+          "Mandates"
+        ],
+        "summary": "Full mandate record (internal)",
+        "operationId": "get_mandate_v1_mandates__mandate_id__get",
+        "parameters": [
+          {
+            "name": "mandate_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,63}$",
+              "description": "Mandate id (letters, digits, hyphens)",
+              "title": "Mandate Id"
+            },
+            "description": "Mandate id (letters, digits, hyphens)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Mandate V1 Mandates  Mandate Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Mandates"
+        ],
+        "summary": "Create or replace a mandate document (front-end contract)",
+        "operationId": "put_mandate_v1_mandates__mandate_id__put",
+        "parameters": [
+          {
+            "name": "mandate_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,63}$",
+              "description": "Mandate id (letters, digits, hyphens)",
+              "title": "Mandate Id"
+            },
+            "description": "Mandate id (letters, digits, hyphens)"
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Expected _version (optimistic concurrency)",
+              "title": "If-Match"
+            },
+            "description": "Expected _version (optimistic concurrency)"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MandateDoc"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Put Mandate V1 Mandates  Mandate Id  Put"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "If-Match does not match the current _version"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Mandates"
+        ],
+        "summary": "Delete a mandate",
+        "operationId": "delete_mandate_v1_mandates__mandate_id__delete",
+        "parameters": [
+          {
+            "name": "mandate_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,63}$",
+              "description": "Mandate id (letters, digits, hyphens)",
+              "title": "Mandate Id"
+            },
+            "description": "Mandate id (letters, digits, hyphens)"
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Expected _version (optimistic concurrency)",
+              "title": "If-Match"
+            },
+            "description": "Expected _version (optimistic concurrency)"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/mandates/{mandate_id}/status": {
+      "get": {
+        "tags": [
+          "Mandates"
+        ],
+        "summary": "Partner-safe progress summary (no margin, revenue or notes)",
+        "operationId": "get_status_v1_mandates__mandate_id__status_get",
+        "parameters": [
+          {
+            "name": "mandate_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,63}$",
+              "description": "Mandate id (letters, digits, hyphens)",
+              "title": "Mandate Id"
+            },
+            "description": "Mandate id (letters, digits, hyphens)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerStatus"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/mandates/{mandate_id}/plan": {
+      "get": {
+        "tags": [
+          "Mandates"
+        ],
+        "summary": "Stage dates, critical path, float and projected go-live",
+        "operationId": "get_plan_v1_mandates__mandate_id__plan_get",
+        "parameters": [
+          {
+            "name": "mandate_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,63}$",
+              "description": "Mandate id (letters, digits, hyphens)",
+              "title": "Mandate Id"
+            },
+            "description": "Mandate id (letters, digits, hyphens)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Plan V1 Mandates  Mandate Id  Plan Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/mandates/{mandate_id}/gates/{stage}/approve": {
+      "post": {
+        "tags": [
+          "Mandates",
+          "Gates"
+        ],
+        "summary": "Approve the current gate (stage is 1-based, 1..6)",
+        "operationId": "approve_gate_v1_mandates__mandate_id__gates__stage__approve_post",
+        "parameters": [
+          {
+            "name": "mandate_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,63}$",
+              "description": "Mandate id (letters, digits, hyphens)",
+              "title": "Mandate Id"
+            },
+            "description": "Mandate id (letters, digits, hyphens)"
+          },
+          {
+            "name": "stage",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 6,
+              "minimum": 1,
+              "title": "Stage"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Expected _version (optimistic concurrency)",
+              "title": "If-Match"
+            },
+            "description": "Expected _version (optimistic concurrency)"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/GateApproval"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GateApproved"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Not the current stage, or checklist incomplete"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/mandates/{mandate_id}/integrations/{system}": {
+      "put": {
+        "tags": [
+          "Mandates",
+          "Integrations"
+        ],
+        "summary": "Update an integration status (platform, RE and feed connectors)",
+        "operationId": "put_integration_v1_mandates__mandate_id__integrations__system__put",
+        "parameters": [
+          {
+            "name": "mandate_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,63}$",
+              "description": "Mandate id (letters, digits, hyphens)",
+              "title": "Mandate Id"
+            },
+            "description": "Mandate id (letters, digits, hyphens)"
+          },
+          {
+            "name": "system",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "crm",
+                "platform",
+                "re",
+                "feed",
+                "trade",
+                "docs",
+                "asic"
+              ],
+              "type": "string",
+              "title": "System"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IntegrationUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Put Integration V1 Mandates  Mandate Id  Integrations  System  Put"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/mandates/{mandate_id}/documents/{kind}": {
+      "patch": {
+        "tags": [
+          "Mandates",
+          "Documents"
+        ],
+        "summary": "Update a document's status",
+        "operationId": "patch_document_v1_mandates__mandate_id__documents__kind__patch",
+        "parameters": [
+          {
+            "name": "mandate_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,63}$",
+              "description": "Mandate id (letters, digits, hyphens)",
+              "title": "Mandate Id"
+            },
+            "description": "Mandate id (letters, digits, hyphens)"
+          },
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "brief",
+                "plan",
+                "proj",
+                "dd",
+                "term",
+                "agree",
+                "sla",
+                "spec",
+                "iac",
+                "setup",
+                "trans",
+                "comms",
+                "update"
+              ],
+              "type": "string",
+              "title": "Kind"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DocumentUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Patch Document V1 Mandates  Mandate Id  Documents  Kind  Patch"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ApiConfig": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "const": "api",
+            "title": "Mode",
+            "default": "api"
+          },
+          "base": {
+            "type": "string",
+            "title": "Base",
+            "default": "/v1"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source",
+            "default": "MPOWER"
+          },
+          "pollSeconds": {
+            "type": "integer",
+            "title": "Pollseconds",
+            "default": 15
+          }
+        },
+        "type": "object",
+        "title": "ApiConfig"
+      },
+      "CommentDoc": {
+        "properties": {
+          "mid": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mid",
+            "description": "Mandate id"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 20000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "title": "CommentDoc"
+      },
+      "DocumentUpdate": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "not_started",
+              "drafting",
+              "with_legal",
+              "complete",
+              "executed"
+            ],
+            "title": "Status"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "DocumentUpdate"
+      },
+      "GateApproval": {
+        "properties": {
+          "note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "evidenceDocumentIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Evidencedocumentids"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "GateApproval"
+      },
+      "GateApproved": {
+        "properties": {
+          "approved": {
+            "type": "string",
+            "title": "Approved"
+          },
+          "newStage": {
+            "type": "integer",
+            "title": "Newstage",
+            "description": "New current stage, 1-based (1..7)"
+          },
+          "mandate": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Mandate"
+          }
+        },
+        "type": "object",
+        "required": [
+          "approved",
+          "newStage",
+          "mandate"
+        ],
+        "title": "GateApproved"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "IntegrationUpdate": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "not_started",
+              "in_progress",
+              "connected",
+              "blocked"
+            ],
+            "title": "Status"
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail"
+          },
+          "externalRef": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Externalref"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "IntegrationUpdate"
+      },
+      "MandateCreate": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "partner": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Partner"
+          },
+          "location": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location"
+          },
+          "licensee": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Licensee"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "Bespoke SMA",
+              "Bespoke SMA via MDA",
+              "Off-the-shelf SMA",
+              "IMA",
+              "Wholesale IMA"
+            ],
+            "title": "Type"
+          },
+          "platform": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Platform"
+          },
+          "fuaMillions": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "ge": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fuamillions"
+          },
+          "marginBps": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "ge": 0,
+                "le": 1000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Marginbps"
+          },
+          "targetGoLive": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "title": "Targetgolive"
+          },
+          "sourceText": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 50000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sourcetext",
+            "description": "Original email or note, kept for audit"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "type",
+          "targetGoLive"
+        ],
+        "title": "MandateCreate",
+        "description": "POST /v1/mandates (published v1 draft shape)."
+      },
+      "MandateDoc": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 300,
+            "title": "Name",
+            "default": ""
+          },
+          "partner": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Partner"
+          },
+          "contact": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contact"
+          },
+          "loc": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Loc"
+          },
+          "lic": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lic"
+          },
+          "type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 60
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Type"
+          },
+          "plat": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Plat"
+          },
+          "fua": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "ge": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fua",
+            "description": "FUA in $ millions"
+          },
+          "bps": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "ge": 0,
+                "le": 1000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bps",
+            "description": "Margin in basis points p.a."
+          },
+          "goLive": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Golive",
+            "description": "Target go-live (YYYY-MM-DD)"
+          },
+          "stage": {
+            "type": "integer",
+            "maximum": 6.0,
+            "minimum": 0.0,
+            "title": "Stage",
+            "description": "0-based stage index (0 = Intake & qualify, 6 = First 90 days)",
+            "default": 0
+          },
+          "owner": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Owner"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 20000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "checks": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "items": {},
+                  "type": "array"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checks"
+          },
+          "approvals": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approvals"
+          },
+          "docs": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Docs"
+          },
+          "integ": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Integ"
+          },
+          "audit": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array",
+                "maxItems": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Audit"
+          },
+          "mpower": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mpower"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "title": "MandateDoc",
+        "description": "A mandate document exactly as the beta stores it (stage is 0-based, 0..6).",
+        "example": {
+          "approvals": {
+            "0": {},
+            "1": {}
+          },
+          "audit": [],
+          "bps": 10,
+          "checks": {
+            "0": [
+              1,
+              1,
+              1
+            ],
+            "1": [
+              1,
+              1,
+              1
+            ],
+            "2": [
+              1,
+              0,
+              0
+            ]
+          },
+          "docs": {
+            "brief": 3,
+            "plan": 3
+          },
+          "fua": 600,
+          "goLive": "2027-03-31",
+          "integ": {},
+          "lic": "FYG Planners (AR)",
+          "loc": "Mackay",
+          "name": "Finlinx Wealth",
+          "owner": "Travis Grant",
+          "partner": "Finlinx Wealth",
+          "plat": "",
+          "stage": 2,
+          "type": "Bespoke SMA"
+        }
+      },
+      "Meta": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "const": "api",
+            "title": "Mode",
+            "default": "api"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source",
+            "default": "MPOWER"
+          },
+          "lastSync": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lastsync"
+          },
+          "mpowerConfigured": {
+            "type": "boolean",
+            "title": "Mpowerconfigured"
+          },
+          "mock": {
+            "type": "boolean",
+            "title": "Mock"
+          },
+          "authMode": {
+            "type": "string",
+            "title": "Authmode"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "writeback": {
+            "type": "boolean",
+            "title": "Writeback"
+          },
+          "dryRun": {
+            "type": "boolean",
+            "title": "Dryrun"
+          },
+          "syncIntervalMinutes": {
+            "type": "integer",
+            "title": "Syncintervalminutes"
+          },
+          "ownedByMpower": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Ownedbympower"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "lastSync",
+          "mpowerConfigured",
+          "mock",
+          "authMode",
+          "warnings",
+          "writeback",
+          "dryRun",
+          "syncIntervalMinutes",
+          "ownedByMpower",
+          "version"
+        ],
+        "title": "Meta"
+      },
+      "PartnerStage": {
+        "properties": {
+          "number": {
+            "type": "integer",
+            "title": "Number"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "number",
+          "name"
+        ],
+        "title": "PartnerStage"
+      },
+      "PartnerStatus": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "partner": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Partner"
+          },
+          "stage": {
+            "$ref": "#/components/schemas/PartnerStage"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "on_track",
+              "behind_plan",
+              "live"
+            ],
+            "title": "Status"
+          },
+          "expectedGoLive": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expectedgolive"
+          },
+          "waitingOn": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WaitingOn"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "integrations": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Integrations"
+          },
+          "contact": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contact"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "partner",
+          "stage",
+          "status",
+          "expectedGoLive",
+          "waitingOn",
+          "integrations",
+          "contact"
+        ],
+        "title": "PartnerStatus",
+        "description": "Partner-safe: no margin, revenue, internal notes or other partners."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "WaitingOn": {
+        "properties": {
+          "party": {
+            "type": "string",
+            "title": "Party"
+          },
+          "action": {
+            "type": "string",
+            "title": "Action"
+          }
+        },
+        "type": "object",
+        "required": [
+          "party",
+          "action"
+        ],
+        "title": "WaitingOn"
+      }
+    },
+    "securitySchemes": {
+      "entraId": {
+        "type": "oauth2",
+        "description": "Microsoft Entra ID bearer token. App roles / scopes: onboarding.read, onboarding.write, gates.approve, integrations.write, portal.read (partners: own mandates only).",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "https://login.microsoftonline.com/{tenant}/oauth2/v2.0/token",
+            "scopes": {
+              "onboarding.read": "onboarding.read",
+              "onboarding.write": "onboarding.write",
+              "gates.approve": "gates.approve",
+              "integrations.write": "integrations.write",
+              "portal.read": "portal.read"
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://{host}",
+      "description": "Placeholder: the engine's Azure Container Apps host",
+      "variables": {
+        "host": {
+          "default": "onboarding-api.example"
+        }
+      }
+    }
+  ],
+  "security": [
+    {
+      "entraId": []
+    }
+  ]
+}

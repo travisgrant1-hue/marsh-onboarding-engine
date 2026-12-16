@@ -1,0 +1,18 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": { "value": "australiaeast" },
+    "prefix": { "value": "onbengine" },
+    "containerImage": { "value": "REPLACE-registry.azurecr.io/onboarding-engine-api:1.0.0" },
+    "registryServer": { "value": "REPLACE-registry.azurecr.io" },
+    "entraAudience": { "value": "api://onboarding-engine" },
+    "corsOrigins": { "value": "" },
+    "mpowerOrgUrl": { "value": "https://REPLACE-org.crm6.dynamics.com" },
+    "mpowerClientId": { "value": "00000000-0000-0000-0000-000000000000" },
+    "mpowerWriteback": { "value": false },
+    "useSyncJob": { "value": true },
+    "syncCron": { "value": "*/15 * * * *" },
+    "postgresAdminLogin": { "value": "onboardingadmin" }
+  }
+}

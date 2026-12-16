@@ -1,0 +1,81 @@
+# MPOWER (Marsh's Dynamics 365 / Dataverse CRM) <-> Group Onboarding Engine field map.
+#
+# Marsh's MPOWER team can repoint any field at their real column names here, without code changes.
+# Restart the API (or redeploy) after editing. Validate with:  python -m app.mpower.mapping --check
+#
+# Standard Dataverse opportunity columns are used where they exist (name, estimatedvalue, actualvalue,
+# estimatedclosedate, statecode, statuscode, stepname, msdyn_forecastcategory, parentaccountid, ownerid).
+#
+# >>> Every column starting with `mi_` is a PLACEHOLDER. Their real logical names, data types and
+# >>> choice (option set) values must be agreed with the MPOWER team in the field-mapping workshop
+# >>> (docs/MPOWER_INTEGRATION.md, step 3). Nothing here is confirmed against MPOWER.
+
+entity_set: opportunities        # Dataverse Web API entity set
+primary_key: opportunityid
+api_version: v9.2
+page_size: 500                   # sent as Prefer: odata.maxpagesize=500
+
+# Which opportunities become mandates. Clauses are joined with " and ".
+filter:
+  - "statecode ne 2"                      # open (0) or won (1); lost (2) excluded
+  - "mi_productline eq 'Managed accounts'" # PLACEHOLDER: managed-accounts product line (likely a choice value)
+
+expand: "parentaccountid($select=name,address1_city)"
+
+# If an engine mandate has no MPOWER link yet but has exactly the same name as an opportunity
+# (case-insensitive), link it instead of creating a duplicate. Recommended for the first sync.
+match_unlinked_by_name: true
+
+# ---------------------------------------------------------------------------------------------
+# INBOUND: MPOWER -> engine. These fields are OWNED BY MPOWER: every sync overwrites them in the
+# mandate document, and the API will not let a user change them on a linked mandate.
+#   column / columns : logical name, or a list tried in order (first non-blank wins)
+#                      "a/b" reads an expanded lookup (e.g. parentaccountid/name)
+#   type             : string | number | date | choice
+#   formatted        : read the display label (OData FormattedValue annotation) instead of the raw value
+#   allowed          : accepted values; anything else is a per-record error
+#   keep_if_blank    : true = a blank value in MPOWER does not clear the engine's value
+# ---------------------------------------------------------------------------------------------
+owned:
+  name:    {column: name, type: string, keep_if_blank: true}
+  partner: {columns: [mi_partnerportalname, parentaccountid/name], type: string}
+  lic:     {column: mi_licensee, type: string}
+  type:
+    column: mi_mandatetype
+    type: choice
+    formatted: true
+    allowed: ["Bespoke SMA", "Bespoke SMA via MDA", "Off-the-shelf SMA", "IMA", "Wholesale IMA"]
+    keep_if_blank: true
+  plat:    {column: mi_platform, type: choice, formatted: true}
+  fua:     {column: mi_fuamillions, type: number}           # $ millions
+  bps:     {column: mi_marginbps, type: number}             # basis points p.a.
+  goLive:  {columns: [mi_targetgolive, estimatedclosedate], type: date, keep_if_blank: true}
+  owner:   {column: _ownerid_value, type: string, formatted: true}
+
+# Set only when the sync creates a new mandate; the engine owns them afterwards.
+create_only:
+  loc: {column: parentaccountid/address1_city, type: string}
+
+# Copied into doc.mpower for display (read-only context, never used for workflow).
+metadata:
+  estimatedValue:   {column: estimatedvalue, type: number}       # $ (beta writes FUA x margin here)
+  actualValue:      {column: actualvalue, type: number}
+  closeDate:        {column: estimatedclosedate, type: date}
+  state:            {column: statecode, type: choice, formatted: true}
+  statusReason:     {column: statuscode, type: choice, formatted: true}
+  salesStage:       {column: stepname, type: string}
+  forecastCategory: {column: msdyn_forecastcategory, type: choice, formatted: true}
+
+# ---------------------------------------------------------------------------------------------
+# OUTBOUND (write-back, only when MPOWER_WRITEBACK=true): engine -> MPOWER.
+# Only ENGINE-OWNED onboarding fields are written; pipeline and revenue fields are never written.
+# Left: MPOWER column (PLACEHOLDER). Right: engine value, one of
+#   stage_number (1-7), stage_name, gate_status, last_gate_approved, projected_go_live, onboarding_url
+# ---------------------------------------------------------------------------------------------
+outbound:
+  mi_onboardingstage:     stage_number
+  mi_onboardingstagename: stage_name
+  mi_gatestatus:          gate_status
+  mi_lastgateapproved:    last_gate_approved
+  mi_projectedgolive:     projected_go_live
+  mi_onboardingurl:       onboarding_url
