@@ -129,6 +129,3 @@ def test_cgt_parity():
     for c, j in zip(cs, js["cgt"], strict=True):
         assert cgt(c["rows"], c["T"]) == pytest.approx(j["today"]), c["T"]
         assert cgt_reform(c["rows"], c["T"]) == pytest.approx(j["reform"]), c["T"]
-
-
-
