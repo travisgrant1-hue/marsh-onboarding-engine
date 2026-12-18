@@ -492,6 +492,30 @@ async function icon(Comp, color) {
   src(s, "Amber = added in recent rounds. Seed records use only stated facts; stage progress, holdings, trades and benchmark data are for demonstration. Transition figures are planning estimates, not tax advice.", 6.48);
   s.addNotes("The beta is a working web app, not a mock-up, and it is ready to pilot. Alongside the command centre, mandate workspace, AI intake, three-way benchmarking, adviser portal preview and system connections, here is what it now does. Time in stage: each mandate shows days in its current stage against plan; past plan it escalates to the gate owner's manager, and past 150 percent of plan to the Head of Wealth, with a notifications inbox for approvals, escalations, partner submissions, adviser feedback, signatures and drift breaches. Forecast and scenarios: stage-weighted pipeline revenue, with sliders for cycle time, new mandates, mandate size, margin and team capacity, showing revenue earned in 2027 and 2028 with today's process versus the engine, plus a capacity check. Every input is a labelled assumption. CGT-aware transitions: for a sample portfolio, three ways to move into the model, sell everything, transfer in specie and sell the rest, or in specie with sales staged across 30 June 2027, showing estimated tax, trading cost and how much is in the model on day one, by investor type. From this round it models both today's rules and the July 2027 reform, and records the best-interests reasons for the switch. It is a planning estimate, not tax advice. Ask the engine: plain-English questions answered by AI from the engine's live records, showing which records it read. E-signature: agreements and the partner's questionnaire attestation sent for signature and tracked to executed; simulated in the beta, production would use a service such as DocuSign. Partner due-diligence questionnaire, new this round: 24 questions in seven themes drawn from ASIC guidance, ASFA and REP 849, completed in the portal with a signed attestation; six red-flag rules alert Risk and Compliance, and there is an AI risk summary. And the Present button runs a 15-step guided tour, which is what I am using now. The data is for demonstration until the pilot runs on live mandates.");
 
+  // ---------- 14a Cost and return (round 2, 19 Dec 2026) ----------
+  s = pres.addSlide({ masterName: "MARSH_CONTENT", sectionTitle: "Storyline" });
+  T(s, "All three build options pay back by end 2028");
+  {
+    const hd = (t) => ({ text: t, options: { bold: true, color: "FFFFFF", fill: { color: HEX.navy }, fontSize: 14, valign: "middle" } });
+    const lab = (t) => ({ text: t, options: { bold: true, color: C.text1, fontSize: 12, valign: "middle" } });
+    const cel = (t, hi) => ({ text: t, options: { color: C.text1, fontSize: 12, valign: "middle", fill: { color: hi ? HEX.pale : "FFFFFF" } } });
+    const rows = [
+      [hd(""), hd("Extend MPOWER"), hd("Buy a vendor portal"), hd("Build on the prototype")],
+      [lab("What it is"), cel("Workflow and partner portal added to the CRM Marsh runs"), cel("General onboarding portal, connected to MPOWER"), cel("The working beta, hardened on Marsh’s Azure", 1)],
+      [lab("Cost to build"), cel("$498k"), cel("$254k"), cel("$617k", 1)],
+      [lab("Cost to run a year"), cel("$70k"), cel("$119k"), cel("$101k", 1)],
+      [lab("Live by (start Feb 2027)"), cel("July 2027"), cel("June 2027"), cel("July 2027", 1)],
+      [lab("Revenue gained a year once running"), cel("$427k"), cel("$320k"), cel("$533k", 1)],
+      [lab("Pays back"), cel("Dec 2028"), cel("Aug 2028"), cel("Dec 2028", 1)],
+      [lab("Watch out"), cel("Benchmarks and tax maths are awkward in low-code"), cel("No benchmarking, tax or due-diligence scoring; data with a third party"), cel("Needs an engineering owner at Marsh", 1)],
+    ];
+    s.addTable(rows, { x: 0.6, y: 1.45, w: 12.13, colW: [2.9, 3.05, 3.05, 3.13], rowH: 0.46, border: { type: "solid", pt: 0.75, color: "D9DEE8" }, margin: 0.08, fontFace: "Arial" });
+    box(s, { x: 0.6, y: 5.82, w: 12.13, h: 0.55, fill: { color: HEX.navy }, objectName: "Hybrid" });
+    s.addText([{ text: "Then ~$0.3–0.5m a year. Likely answer: a hybrid.  ", options: { bold: true, color: HEX.amber } }, { text: "MPOWER stays the system of record; the engine does the calculations and partner portal.", options: { color: "FFFFFF" } }], { x: 0.85, y: 5.82, w: 11.7, h: 0.55, fontSize: 13, margin: 0, valign: "middle", isTextBox: true });
+  }
+  src(s, "Indicative, incl. 20% contingency. Day rates: Outsized via IT Brief Australia (Mar 2026), Talent International (Mar 2026). Power Pages AU$299.30/month per 100 users (Microsoft list, ex GST). Vendor fee a placeholder until quoted; Azure hosting estimated. Benefit = revenue (not profit) from the beta forecast, counted from go-live; excludes staff time saved.", 6.48);
+  s.addNotes("What it costs and what we get. I looked at three ways to build this. One, extend MPOWER with Microsoft's own tools and a Power Pages partner portal. Two, buy a general onboarding portal from a vendor and connect it to MPOWER. Three, harden the prototype you have seen into a Marsh-hosted service. Costs use public contractor day rates for financial services and Microsoft list prices, with 20 percent contingency, so treat them as indicative. Vendors don't publish prices, so that subscription is a placeholder until we get a quote. On the beta's forecast, each option roughly pays for itself by the end of 2028 and then adds three to five hundred thousand dollars of revenue a year. That is revenue, not profit, and it leaves out staff time saved, so it is conservative. Building on the prototype costs the most but delivers the most because it already does the wealth-specific work: benchmarking, CGT and due diligence. The likely answer is a hybrid: MPOWER remains the record, the engine does the calculations and the portal. Every number can be moved live on the beta's 'The case' page.");
+
   // ---------- 14 Roadmap ----------
   s = pres.addSlide({ masterName: "MARSH_CONTENT", sectionTitle: "Storyline" });
   T(s, "Prove it on two mandates in Q1 2027, then scale");

@@ -291,11 +291,31 @@ body.ext .fig text{fill:var(--pp-soft);stroke:var(--pp-card)}
 @media(max-width:960px){.app{grid-template-columns:1fr}.rail{position:sticky;top:0;z-index:10;height:auto;flex-direction:row;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));overflow-x:auto}.logo{border:0;padding:0 8px 0 4px;flex:none}.logo span{display:none}.nav{flex-direction:row;margin:0}.nav a{padding:7px 10px;white-space:nowrap}.nav a .lbl{display:none}.railh,.mlist,.railfoot{display:none}.top{top:52px}.g32,.g2{grid-template-columns:1fr}.arch{grid-template-columns:1fr}.arch .arrow{transform:rotate(90deg);height:36px}.erd{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.top{padding:10px 16px;flex-wrap:wrap}.search{width:100%;order:3}.view{padding:16px 16px 40px}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi strong{font-size:24px}.stepper{grid-template-columns:repeat(7,minmax(0,1fr))}.st{font-size:0;padding-right:0}.st.cur{font-size:12px;grid-column:span 1}.gr,.axis{grid-template-columns:104px minmax(0,1fr)}.form{grid-template-columns:1fr}.erd{grid-template-columns:1fr}.tbl{font-size:13px}.tbl th,.tbl td{padding:7px 5px}.card{padding:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.story .card{display:flex;flex-direction:column;gap:6px}
+.story .eyebrow{font-size:13px;color:var(--blue);font-weight:600}
+.story strong{font-family:Georgia,serif;font-weight:400;font-size:clamp(28px,2.6vw,36px);line-height:1.1;white-space:nowrap}
+.story p{margin:0;font-size:14px;line-height:1.45}
+.story em{font-style:normal;font-size:12px;color:var(--soft);margin-top:auto}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opts button{text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:10px 12px;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:4px}
+.opts button span{font-size:12.5px;color:var(--soft);line-height:1.35}
+.opts button.on{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:var(--pale2)}
+.opts button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.slnote{display:block;font-style:normal;font-size:12px;color:var(--faint);margin-top:2px}
+.sel{width:100%;margin-top:6px;min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;padding:4px 8px}
+.cmp td.sel{background:var(--pale2)}
+.cmp th[scope=row]{font-weight:500;color:var(--soft);white-space:nowrap}
+.cmp tr.txt td{font-size:12.5px;color:var(--soft);min-width:160px}
+.cmp tr.strong td,.cmp tr.strong th{border-top:2px solid var(--line)}
+.verdict{margin:12px 0 0;font-size:14px}
+.cmpnote{display:none;font-size:12.5px;color:var(--soft);margin:8px 0 0}
+@media(max-width:600px){.cmp td:not(.sel),.cmp thead th:not(.sel):not(:first-child){display:none}.cmpnote{display:block}.cmp th[scope=row]{white-space:normal;width:45%}}
+@media(max-width:700px){.opts{grid-template-columns:1fr}}
 </style>
 
 <div class="app">
   <aside class="rail">
-    <div class="logo"><b>MARSH</b><span>Group onboarding engine · beta 6</span></div>
+    <div class="logo"><b>MARSH</b><span>Group onboarding engine · beta 7</span></div>
     <nav class="nav" id="nav"></nav>
     <div class="railh">Mandates</div>
     <div class="mlist" id="mlist"></div>
@@ -395,8 +415,9 @@ ICON.api='<svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16
 ICON.library='<svg viewBox="0 0 24 24"><path d="M4 19V5M9 19V5M14 19l-1-14M18 19l3-13"/></svg>';
 ICON.forecast='<svg viewBox="0 0 24 24"><path d="M3 20h18M5 16l4-5 4 3 6-8"/><path d="M15 6h4v4"/></svg>';
 ICON.ask='<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 9h6M9 12h4"/></svg>';
+ICON.case='<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>';
 ICON.inbox='<svg viewBox="0 0 24 24"><path d="M4 13h4l2 3h4l2-3h4"/><path d="M5 13 7 5h10l2 8v6H5z"/></svg>';
-const VIEWS=[['command','Command centre'],['inbox','Inbox'],['forecast','Forecast'],['pipeline','Pipeline'],['library','Model library'],['ask','Ask the engine'],['intake','Intake'],['integrations','Integrations'],['api','API'],['playbooks','Playbooks'],['architecture','Architecture']];
+const VIEWS=[['command','Command centre'],['case','The case'],['inbox','Inbox'],['forecast','Forecast'],['pipeline','Pipeline'],['library','Model library'],['ask','Ask the engine'],['intake','Intake'],['integrations','Integrations'],['api','API'],['playbooks','Playbooks'],['architecture','Architecture']];
 const CONN=[
  {k:'crm',n:'MPOWER CRM',d:'Marsh CRM on Microsoft 365 / Dynamics 365',mode:'Dataverse Web API + Power Automate',dir:'Two-way',when:'Every event',ext:0},
  {k:'platform',n:'Platform model set-up',d:'HUB24, Netwealth, Expand, Macquarie, BT Panorama',mode:'Platform API where offered, else CSV over SFTP',dir:'Marsh → platform',when:'Stage 5',ext:1},
@@ -439,6 +460,7 @@ function render(){
   else if(r.v==='integrations')v.innerHTML=integrationsHub();
   else if(r.v==='library')v.innerHTML=library();
   else if(r.v==='forecast'){v.innerHTML=forecastView();wireForecast()}
+  else if(r.v==='case'){v.innerHTML=caseView();wireCase()}
   else if(r.v==='ask'){v.innerHTML=askView();wireAsk()}
   else if(r.v==='inbox'){v.innerHTML=inboxView();wireInbox()}
   else if(r.v==='api'){v.innerHTML=apiView();wireApi()}
@@ -936,6 +958,112 @@ function wireForecast(){
   Object.entries(map).forEach(([id,[k,u]])=>{const el=$('#'+id);el.oninput=()=>{fc[k]=+el.value;$('#'+id+'_v').textContent=el.value+u;saveFc();fcRender()}});
   $('#fcReset').onclick=()=>{fc={prob:PROB0.slice(),cut:30,perQ:2,size:400,bps:10,cycle:26,fte:2,perFte:3,perFteAI:6};saveFc();render()};
   fcRender();
+}
+
+/* ---------- business case (round 2): why this, why now, what it costs, what we get ---------- */
+/* Day rates AUD/day: Outsized via IT Brief Australia 24 Mar 2026 (dev, analyst, PM, mid-career); Talent International 6 Mar 2026 (cloud architect); tester assumed at analyst rate.
+   Licence: Power Pages authenticated AU$299.30 per site per month per 100 users (Microsoft AU list, ex GST). Vendor subscription and Azure hosting are labelled placeholders/estimates. */
+const CASE0={opt:'C',start:2,cont:20,dev:1350,ba:1200,pm:1400,arch:1448,test:1200,partners:300,vendor:60,azure:12,share:{A:80,B:60,C:100}};
+let cs=JSON.parse(JSON.stringify(CASE0));
+try{const s=JSON.parse(localStorage.getItem('oe_case')||'null');if(s&&s.share)cs={...cs,...s,share:{...cs.share,...s.share}}}catch(e){}
+const saveCase=()=>{try{localStorage.setItem('oe_case',JSON.stringify(cs))}catch(e){}};
+const OPTS=[
+ {k:'A',n:'Extend MPOWER',d:'Onboarding workflow and a partner portal (Power Pages) added to the CRM Marsh already runs.',wk:18,team:{dev:2,ba:.5,pm:.3,arch:.2,test:.5},fixed:0,sup:.2,
+  run:()=>Math.ceil(cs.partners/100)*299.30*12/1000,runTxt:()=>`Power Pages licences for ${cs.partners} partner users (list price)`,
+  good:'Stays inside Marsh’s Microsoft stack that IT already supports.',watch:'Benchmarking and tax calculations are awkward in low-code tools.'},
+ {k:'B',n:'Buy a vendor portal',d:'Subscribe to a general client-onboarding portal and connect it to MPOWER.',wk:14,team:{dev:1,ba:.5,pm:.3,arch:.2,test:.3},fixed:0,sup:.2,
+  run:()=>cs.vendor,runTxt:()=>`Vendor subscription (placeholder: vendors quote only)`,
+  good:'Fastest to a polished generic portal; the vendor maintains it.',watch:'Generic: no benchmarking, tax or due-diligence scoring; client data held by a third party.'},
+ {k:'C',n:'Build on the prototype',d:'Harden the working beta into a Marsh-hosted service on Azure that reads and writes MPOWER.',wk:20,team:{dev:2,ba:.5,pm:.4,arch:.3,test:.5},fixed:25,sup:.3,
+  run:()=>cs.azure,runTxt:()=>`Azure hosting and AI usage (estimate)`,
+  good:'Wealth-specific features already working; code Marsh owns and can vet.',watch:'Marsh needs an engineering owner to support it.'}];
+const ROLE=[['dev','Developer'],['ba','Analyst'],['pm','Project manager'],['arch','Architect'],['test','Tester']];
+function caseCalc(o,F){
+  const labour=ROLE.reduce((a,[r])=>a+(o.team[r]||0)*o.wk*5*cs[r],0)/1000;
+  const build=(labour+o.fixed)*(1+cs.cont/100);
+  const run=o.run()+o.sup*220*cs.dev/1000;
+  const startM=cs.start-1,liveM=startM+Math.ceil(o.wk/4.345);
+  const live=new Date(2027,liveM,1),buildM=Math.max(1,liveM-startM);
+  let cc=0,cg=0,pay=null;const cost=[],gain=[];
+  F.months.forEach((d,i)=>{if(i>=startM&&i<liveM)cc+=build/buildM;if(i>=liveM){cc+=run/12;cg+=Math.max(0,F.e[i]-F.b[i])*(cs.share[o.k]/100)}
+    cost.push(cc);gain.push(cg);if(pay==null&&i>=liveM&&cg>=cc)pay=d});
+  return {build,run,live,cost,gain,net:cg-cc,tg:cg,tc:cc,pay,labour,yr:Math.max(0,F.y28e-F.y28b)*(cs.share[o.k]/100)};
+}
+function caseView(){
+  const sl=(id,l,min,max,step,v,unit,note)=>`<label class="sl"><span>${l}<b id="${id}_v">${unit==='$'?'$'+Number(v).toLocaleString('en-AU'):v+unit}</b></span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${v}">${note?`<em class="slnote">${note}</em>`:''}</label>`;
+  return `<div class="vh"><div><h1 class="serif">The case for the engine</h1><p>Why this, why now, what it costs and what we get. Move any assumption; the numbers follow.</p></div><button class="btn ghost" id="csReset">Reset assumptions</button></div>
+  <div class="grid g4 story">
+   <div class="card"><span class="eyebrow">Why this</span><strong>$2.9b</strong><p>of new bespoke mandates a year just to stand still. The ~$3.6b back book at ~40bps runs off ~20% a year (~$2.9m revenue); new bespoke earns ~10bps.</p><em>Derived from Marsh business figures</em></div>
+   <div class="card"><span class="eyebrow">Why now</span><strong>54%</strong><p>of SMA portfolios trailed their own benchmark over five years (ASIC, Dec 2026). Advisers will want evidence. CGT rules change on 1 July 2027, so transition timing matters.</p><em>ASIC REP 849 · ATO</em></div>
+   <div class="card"><span class="eyebrow">What it costs</span><strong id="csCost">—</strong><p id="csCostTxt"></p><em>Indicative, from market day rates</em></div>
+   <div class="card"><span class="eyebrow">What we get</span><strong id="csGain">—</strong><p id="csGainTxt"></p><em>Revenue, not profit · from the Forecast model</em></div>
+  </div>
+  <div class="grid g32" style="margin-top:16px">
+   <div class="card"><div class="opts" role="tablist">${OPTS.map(o=>`<button role="tab" data-o="${o.k}" class="${cs.opt===o.k?'on':''}"><b>${o.n}</b><span>${o.d}</span></button>`).join('')}</div>
+    <h3 style="margin-top:18px" id="csTitle"></h3><div class="sub">Cumulative cost versus cumulative revenue gained, to December 2028</div><div class="fig" id="csFig" style="height:280px"></div><div class="legend"><span><i style="background:var(--blue)"></i>Revenue gained</span><span><i style="background:var(--red)"></i>Cost to build and run</span></div></div>
+   <div class="card"><h3>Assumptions</h3><div class="sub">Benefit assumptions (cycle time, deal flow, margin) live in <a href="#forecast">Forecast</a></div>
+    <label class="sl"><span>Project starts</span><select id="csStart" class="sel">${['January','February','March','April','May','June'].map((m,i)=>`<option value="${i+1}" ${cs.start===i+1?'selected':''}>${m} 2027</option>`).join('')}</select></label>
+    ${sl('csCont','Contingency',0,50,5,cs.cont,'%')}
+    ${sl('csDev','Developer day rate',600,2000,50,cs.dev,'$','Market contractor rate; Marsh internal or offshore may be lower')}
+    ${sl('csShare','Share of the forecast gain this option delivers',20,100,5,cs.share[cs.opt],'%','Judgement: how much of the engine’s benefit this option can actually deliver')}
+    <div id="csOptIn"></div>
+   </div></div>
+  <div class="card" style="margin-top:16px"><h3>The three options side by side</h3><div class="sub">Same benefit assumptions for each; only cost, timing and share of the gain differ</div><div class="scroll"><table class="tbl cmp" style="margin-top:10px"><thead id="csHead"></thead><tbody id="csCmp"></tbody></table></div><p class="cmpnote">Showing the option chosen above. Tap another option to compare.</p><p id="csVerdict" class="verdict"></p></div>
+  <details class="card" style="margin-top:16px"><summary><b>How the cost is worked out</b></summary><div id="csWork" style="margin-top:10px"></div></details>
+  <p class="banner" style="margin-top:16px">Indicative only: costs use public market day rates and Microsoft list prices (ex GST); the vendor subscription is a placeholder until quoted; Azure hosting is an estimate. Benefits are hypotheses until cycle times are baselined in Phase 0. Sources: <a href="https://itbrief.com.au/story/australian-finance-firms-pay-top-rates-for-specialists" target="_blank" rel="noopener">IT Brief / Outsized day rates (Mar 2026)</a> · <a href="https://www.talentinternational.com/blog/top-tech-contractor-day-rates-australia/" target="_blank" rel="noopener">Talent International (Mar 2026)</a> · <a href="https://www.microsoft.com/en-au/power-platform/products/power-pages/pricing" target="_blank" rel="noopener">Power Pages pricing</a> · <a href="https://www.asic.gov.au/regulatory-resources/find-a-document/reports/rep-849-separately-managed-accounts-and-vertically-integrated-models" target="_blank" rel="noopener">ASIC REP 849</a></p>`;
+}
+let cro=null;
+function caseRender(){
+  const F=fcModel(),R=Object.fromEntries(OPTS.map(o=>[o.k,caseCalc(o,F)])),o=OPTS.find(x=>x.k===cs.opt),c=R[o.k];
+  const mo=d=>d?d.toLocaleDateString('en-AU',{month:'short',year:'numeric'}):'after Dec 2028';
+  $('#csCost').textContent=money(c.build);
+  $('#csCostTxt').textContent=`to build “${o.n}”, live by ${mo(c.live)}, then ${money(c.run)} a year to run.`;
+  $('#csGain').textContent=money(c.tg);
+  $('#csGainTxt').textContent=`extra revenue to Dec 2028 from faster go-lives and more capacity, then about ${money(c.yr)} a year. ${c.pay?'Pays back by '+mo(c.pay)+'.':'Does not pay back by Dec 2028 on these assumptions.'}`;
+  $('#csTitle').textContent=`${o.n}: ${c.net>=0?money(c.net)+' ahead':money(-c.net)+' behind'} by December 2028`;
+  document.querySelectorAll('.opts button').forEach(b=>b.classList.toggle('on',b.dataset.o===cs.opt));
+  $('#csShare').value=cs.share[cs.opt];$('#csShare_v').textContent=cs.share[cs.opt]+'%';
+  $('#csOptIn').innerHTML=o.k==='A'?`<label class="sl"><span>Partner users on the portal<b id="csPu_v">${cs.partners}</b></span><input type="range" id="csPu" min="100" max="1000" step="100" value="${cs.partners}"><em class="slnote">Power Pages is licensed in packs of 100 users</em></label>`
+   :o.k==='B'?`<label class="sl"><span>Vendor subscription a year<b id="csVen_v">${money(cs.vendor)}</b></span><input type="range" id="csVen" min="0" max="300" step="10" value="${cs.vendor}"><em class="slnote">Placeholder. Vendors quote on request; replace with a quote</em></label>`
+   :`<label class="sl"><span>Azure hosting and AI a year<b id="csAz_v">${money(cs.azure)}</b></span><input type="range" id="csAz" min="0" max="100" step="2" value="${cs.azure}"><em class="slnote">Estimate: small database, containers, key vault, logs, AI usage</em></label>`;
+  const wire=(id,k,f)=>{const el=$('#'+id);if(el)el.oninput=()=>{cs[k]=+el.value;saveCase();caseRender()}};
+  wire('csPu','partners');wire('csVen','vendor');wire('csAz','azure');
+  const best=OPTS.slice().sort((a,b)=>R[b.k].net-R[a.k].net)[0];
+  const row=(l,f,cls)=>`<tr${cls?` class="${cls}"`:''}><th scope="row">${l}</th>${OPTS.map(x=>`<td class="${x.k===cs.opt?'sel':''}">${f(x,R[x.k])}</td>`).join('')}</tr>`;
+  $('#csHead').innerHTML=`<tr><th></th>${OPTS.map(x=>`<th class="${x.k===cs.opt?'sel':''}">${x.n}</th>`).join('')}</tr>`;
+  $('#csCmp').innerHTML=row('Cost to build',(x,r)=>money(r.build))+row('Cost to run a year',(x,r)=>money(r.run))+row('Live by',(x,r)=>mo(r.live))+row('Share of the gain',x=>cs.share[x.k]+'%')
+   +row('Revenue gained to Dec 2028',(x,r)=>money(r.tg))+row('Gain a year once running',(x,r)=>money(r.yr))+row('Net to Dec 2028',(x,r)=>`<b style="color:${r.net>=0?'var(--green)':'var(--red)'}">${r.net>=0?'':'−'}${money(Math.abs(r.net))}</b>`,'strong')
+   +row('Pays back',(x,r)=>r.pay?mo(r.pay):'Not by Dec 2028')+row('Strength',x=>esc(x.good),'txt')+row('Watch out',x=>esc(x.watch),'txt');
+  const srt=OPTS.map(x=>R[x.k].net).sort((a,b)=>b-a),close=srt[0]-srt[1]<50;
+  $('#csVerdict').innerHTML=`On these assumptions, <b>${esc(best.n)}</b> returns the most by December 2028 (${R[best.k].net>=0?'':'−'}${money(Math.abs(R[best.k].net))} net).${close?` The options are within ${money(srt[0]-srt[1])} of each other, so fit, risk and the gain each can really deliver matter more than build cost.`:''} A hybrid is also open: MPOWER stays the system of record and the prototype engine supplies the calculations and partner portal, which is how the beta already works. The case is deliberately conservative: it counts revenue timing and capacity only, not staff time saved or mandates retained.`;
+  $('#csWork').innerHTML=`<div class="scroll"><table class="tbl"><thead><tr><th>Role</th><th>Day rate</th>${OPTS.map(x=>`<th>${x.n}</th>`).join('')}</tr></thead><tbody>${ROLE.map(([r,n])=>`<tr><td>${n}</td><td class="mono">$${cs[r].toLocaleString('en-AU')}</td>${OPTS.map(x=>`<td class="mono">${x.team[r]||0} × ${x.wk} wks = ${money((x.team[r]||0)*x.wk*5*cs[r]/1000)}</td>`).join('')}</tr>`).join('')}
+   <tr><td>Other</td><td></td>${OPTS.map(x=>`<td class="mono">${x.fixed?money(x.fixed)+' penetration test (assumption)':'—'}</td>`).join('')}</tr>
+   <tr><td><b>Total incl. ${cs.cont}% contingency</b></td><td></td>${OPTS.map(x=>`<td class="mono"><b>${money(R[x.k].build)}</b></td>`).join('')}</tr>
+   <tr><td>Running a year</td><td></td>${OPTS.map(x=>`<td style="font-size:12.5px">${esc(x.runTxt())} ${money(x.run())} + ${x.sup} FTE support ${money(x.sup*220*cs.dev/1000)}</td>`).join('')}</tr></tbody></table></div>
+   <p style="font-size:12.5px;color:var(--soft);margin:10px 0 0">Analyst, project manager, architect and tester rates: $${cs.ba.toLocaleString('en-AU')}, $${cs.pm.toLocaleString('en-AU')}, $${cs.arch.toLocaleString('en-AU')} and $${cs.test.toLocaleString('en-AU')} a day. Revenue gained counts only months after the option is live, and only its share of the gain the Forecast model shows between the engine and today’s process.</p>`;
+  drawCase(F,c);
+}
+function drawCase(F,c){
+  const box=$('#csFig');if(!box)return;if(cro)cro.disconnect();
+  const draw=()=>{const W=box.clientWidth,H=box.clientHeight;if(!W)return;const L=60,R=W<520?14:90,T=16,B=28;
+    const max=Math.max(...c.cost,...c.gain,1);const stp=[50,100,250,500,1000,2000,2500,5000,10000].find(x=>x*5>=max)||Math.ceil(max/5000)*1000;const top=stp*Math.ceil(max/stp);
+    const X=i=>L+i/23*(W-L-R),Y=v=>T+(1-v/top)*(H-T-B);
+    let g='';for(let v=0;v<=top;v+=stp)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v?money(v):'$0'}</text>`;
+    let ax='';F.months.forEach((d,i)=>{if(i%(W<520?6:3)===0)ax+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${d.toLocaleDateString('en-AU',{month:'short'})} ${String(d.getFullYear()).slice(2)}</text>`});
+    const line=a=>a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1)).join('');
+    const li=F.months.findIndex(d=>d>=c.live);
+    const lab=(a,col,t)=>W>=520?`<text class="lab" x="${W-R+8}" y="${Y(a[23])+4}" fill="${col}" style="fill:${col}">${t} ${money(a[23])}</text>`:'';
+    box.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}${li>=0?`<line x1="${X(li)}" x2="${X(li)}" y1="${T}" y2="${Y(0)}" stroke="var(--faint)" stroke-dasharray="4 4"/><text x="${X(li)+6}" y="${T+12}" style="fill:var(--soft)">Live</text>`:''}<path d="${line(c.cost)}" fill="none" stroke="var(--red)" stroke-width="2.5"/><path d="${line(c.gain)}" fill="none" stroke="var(--blue)" stroke-width="3"/>${ax}${lab(c.gain,'var(--blue)','')}${Math.abs(c.gain[23]-c.cost[23])/top>.06?lab(c.cost,'var(--red)',''):''}</svg>`};
+  cro=new ResizeObserver(draw);cro.observe(box);draw();
+}
+function wireCase(){
+  document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{cs.opt=b.dataset.o;saveCase();caseRender()});
+  const st=$('#csStart');st.onchange=()=>{cs.start=+st.value;saveCase();caseRender()};
+  const map={csCont:['cont','%'],csDev:['dev','$']};
+  Object.entries(map).forEach(([id,[k,u]])=>{const el=$('#'+id);el.oninput=()=>{cs[k]=+el.value;$('#'+id+'_v').textContent=u==='$'?'$'+Number(el.value).toLocaleString('en-AU'):el.value+u;saveCase();caseRender()}});
+  const sh=$('#csShare');sh.oninput=()=>{cs.share[cs.opt]=+sh.value;saveCase();caseRender()};
+  $('#csReset').onclick=()=>{cs=JSON.parse(JSON.stringify(CASE0));saveCase();render()};
+  caseRender();
 }
 
 /* ---------- transition analysis (CGT-aware, today's rules and the 1 July 2027 reform) ---------- */
