@@ -80,7 +80,7 @@ button{font:inherit;color:inherit}
 .scroll{overflow-x:auto}
 .pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap}
 .pill.ok{background:var(--greenbg);color:var(--green)}
-.pill.late{background:var(--amberbg);color:var(--amber)}
+.pill.late{background:var(--amberbg);color:light-dark(#7a5200,#ffcc33)}
 .pill.vlate{background:var(--redbg);color:var(--red)}
 .pill.ready{background:var(--pale);color:var(--blue)}
 .pill.gray{background:var(--pale2);color:var(--soft)}
@@ -89,7 +89,7 @@ button{font:inherit;color:inherit}
 .feed{list-style:none;margin:8px 0 0;padding:0}
 .feed li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .feed li:last-child{border-bottom:0}
-.feed small{display:block;color:var(--faint);font-size:12px}
+.feed small{display:block;color:var(--soft);font-size:12px}
 .board{display:grid;grid-template-columns:repeat(7,minmax(232px,1fr));gap:12px;padding-bottom:8px}
 .col{background:color-mix(in srgb,var(--pale2) 70%,var(--bg));border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:240px}
 .colh{display:flex;align-items:center;gap:8px;padding:2px 4px 6px}
@@ -301,7 +301,7 @@ body.ext .fig text{fill:var(--pp-soft);stroke:var(--pp-card)}
 .opts button span{font-size:12.5px;color:var(--soft);line-height:1.35}
 .opts button.on{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:var(--pale2)}
 .opts button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.slnote{display:block;font-style:normal;font-size:12px;color:var(--faint);margin-top:2px}
+.slnote{display:block;font-style:normal;font-size:12px;color:var(--soft);margin-top:2px}
 .sel{width:100%;margin-top:6px;min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;padding:4px 8px}
 .cmp td.sel{background:var(--pale2)}
 .cmp th[scope=row]{font-weight:500;color:var(--soft);white-space:nowrap}
@@ -311,8 +311,52 @@ body.ext .fig text{fill:var(--pp-soft);stroke:var(--pp-card)}
 .cmpnote{display:none;font-size:12.5px;color:var(--soft);margin:8px 0 0}
 @media(max-width:600px){.cmp td:not(.sel),.cmp thead th:not(.sel):not(:first-child){display:none}.cmpnote{display:block}.cmp th[scope=row]{white-space:normal;width:45%}}
 @media(max-width:700px){.opts{grid-template-columns:1fr}}
+
+.vh-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;z-index:999;background:#000F47;color:#fff;padding:10px 14px;border-radius:8px}
+.skip:focus{top:8px}
+ol.pp-steps{list-style:none;padding:0;margin-left:0}
+.pp button:focus-visible,.pp a:focus-visible,.pp input:focus-visible,.pp select:focus-visible,.pp textarea:focus-visible,.pp-reader button:focus-visible{outline:3px solid #0071e3;outline-offset:2px}
+.pp-tabs button{flex-shrink:0}
+@media(max-width:600px){.pp-tabs{display:flex;scroll-padding:0 16px}.pp-tabs button{padding:7px 12px;font-size:14px}}
+.pp-cobrand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:13px;letter-spacing:.01em;color:var(--pp-soft)}
+.pp-cobrand span:first-child{color:var(--pp-ink)}
+.pp-cobrand i{font-style:normal;opacity:.6}
+.pp-para{margin:12px 0 0;font-size:16px;line-height:1.55;color:var(--pp-ink)}
+.pp-h3{font-size:15px;font-weight:600;margin:22px 0 6px;color:var(--pp-ink)}
+.pp-list{margin:6px 0 0;padding-left:20px;line-height:1.55}
+.pp-list li{margin:4px 0}
+.pp-notices{list-style:none;margin:8px 0 0;padding:0}
+.pp-notices li+li{border-top:1px solid var(--pp-line)}
+.pp-nrow{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:12px;align-items:center;text-align:left;background:none;border:0;color:var(--pp-ink);font:inherit;padding:13px 2px;min-height:52px;cursor:pointer}
+.pp-nrow small{display:block;color:var(--pp-soft);font-size:13px;margin-top:2px}
+.pp-nrow b{font-weight:500}
+.pp-nrow>span:nth-child(2){font-size:13px;text-align:right}
+.pp-nrow i{font-style:normal;color:var(--pp-soft);font-size:20px}
+.pp-nrow:hover b{text-decoration:underline}
+.pp-tbl{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px;font-variant-numeric:tabular-nums}
+.pp-tbl th,.pp-tbl td{padding:10px 8px;border-bottom:1px solid var(--pp-line);text-align:right;white-space:nowrap}
+.pp-tbl th[scope=row]{text-align:left;font-weight:400;white-space:normal}
+.pp-tbl thead th{font-weight:600;font-size:13px;color:var(--pp-soft)}
+.pp-tbl thead th small{display:block;font-weight:400}
+.pp-tbl tr.me th,.pp-tbl tr.me td{font-weight:600}
+.pp-tbl thead th:first-child{text-align:left}
+.pp-sim{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--pp-fill);color:var(--pp-ink)}
+.pp-warn{margin-top:16px;padding:12px 14px;border-radius:10px;background:var(--pp-fill);font-size:14px;line-height:1.5;color:var(--pp-ink)}
+.pp-how{margin-top:12px;font-size:14px;color:var(--pp-soft)}
+.pp-how summary{cursor:pointer;color:#0066cc;min-height:32px;display:flex;align-items:center}
+.pp-reader{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 0 0}
+.pp-sheet{position:relative;background:var(--pp-card);color:var(--pp-ink);width:min(680px,100%);max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;padding:28px max(22px,env(safe-area-inset-left)) calc(28px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.2)}
+@media(min-width:700px){.pp-reader{align-items:center}.pp-sheet{border-radius:16px}}
+.pp-close{position:absolute;right:12px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--pp-fill);color:var(--pp-ink);font-size:22px;cursor:pointer}
+.pp-sheet h2{padding-right:48px}
+.cmty-prev{margin-top:10px;padding:12px 14px;border-left:3px solid var(--blue);background:var(--pale2);border-radius:6px}
+.cmty-prev p{margin:6px 0;font-size:14px}
+@media(max-width:600px){.pp-tbl{font-size:14px}.pp-tbl th,.pp-tbl td{padding:9px 5px}.pp-nrow{grid-template-columns:minmax(0,1fr) 14px}.pp-nrow>span:nth-child(2){grid-column:1;text-align:left;margin-top:-6px}.pp-nrow i{grid-row:1;grid-column:2}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 
+<a class="skip" href="#view" onclick="event.preventDefault();const v=document.getElementById('view');v.setAttribute('tabindex','-1');v.focus()">Skip to content</a>
 <div class="app">
   <aside class="rail">
     <div class="logo"><b>MARSH</b><span>Group onboarding engine · beta 7</span></div>
@@ -444,7 +488,9 @@ function personaSel(){
   const s=$('#persona');s.innerHTML=`<option value="internal">Marsh internal view</option>`+ps.map(p=>`<option value="${esc(p)}" ${persona===p?'selected':''}>Partner portal: ${esc(p)}</option>`).join('');s.value=persona;
 }
 function render(){
+  document.documentElement.lang='en-AU';
   if(ro){ro.disconnect();ro=null}
+  setTimeout(()=>document.querySelectorAll('.scroll').forEach(e=>{if(e.scrollWidth>e.clientWidth+1){e.tabIndex=0;e.setAttribute('role','region');if(!e.getAttribute('aria-label'))e.setAttribute('aria-label','Scrollable table')}}),0);
   personaSel();
   document.body.classList.toggle('ext',persona!=='internal');
   if(persona!=='internal'){portalShell();$('#view').innerHTML=portal(persona);drawBench();return}
@@ -539,7 +585,7 @@ function workspace(m,tab){
    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" data-x="edopen" data-m="${esc(m.id)}">✎ Edit details</button><a class="btn ghost" href="#m-${esc(m.id)}-gates">Stage ${m.stage+1}: ${esc(stg.gate)}</a>${m.stage<6?`<button class="btn blue" id="approve" ${s.ready?'':'disabled'} title="${s.ready?'Approve this gate':'Complete the checklist first'}">Approve gate</button>`:''}</div></div>
    <div class="stepper">${STAGES.map((x,i)=>`<div class="st ${i<m.stage?'done':i===m.stage?'cur':''}"><span class="k">${i<m.stage?'✓':i+1}</span>${esc(x.s)}</div>`).join('')}</div>
    <nav class="tabs">${TABS.map(([k,n])=>`<a href="#m-${esc(m.id)}-${k}" class="${tab===k?'on':''}">${n}</a>`).join('')}</nav>`;
-  return head+(m.fua>17000&&editM!==m.id?`<div class="callout" style="background:var(--redbg);margin:0 0 16px"><b style="color:var(--red)">Check the FUA.</b> ${esc(fuaTxt(m.fua))} is larger than Marsh’s whole ~$17b book, so it was probably entered in dollars rather than millions. <button class="btn ghost" style="min-height:30px;padding:3px 10px;margin-left:6px" data-x="edopen" data-m="${esc(m.id)}">Fix it</button></div>`:'')+(editM===m.id?detailEditor(m):'')+({overview,plan:planTab,gates,documents,models:x=>modelPanel(x,'internal')+benchPanel(x,'internal'),ddq:x=>ddqPanel(x,'internal'),transition:transitionTab,trading:x=>tradePanel(x,'internal'),review:reviewTab,integrations:integTab,activity}[tab]||overview)(m);
+  return head+(m.fua>17000&&editM!==m.id?`<div class="callout" style="background:var(--redbg);margin:0 0 16px"><b style="color:var(--red)">Check the FUA.</b> ${esc(fuaTxt(m.fua))} is larger than Marsh’s whole ~$17b book, so it was probably entered in dollars rather than millions. <button class="btn ghost" style="min-height:30px;padding:3px 10px;margin-left:6px" data-x="edopen" data-m="${esc(m.id)}">Fix it</button></div>`:'')+(editM===m.id?detailEditor(m):'')+({overview,plan:planTab,gates,documents,models:x=>modelPanel(x,'internal')+benchPanel(x,'internal')+commentaryPanel(x),ddq:x=>ddqPanel(x,'internal'),transition:transitionTab,trading:x=>tradePanel(x,'internal'),review:reviewTab,integrations:integTab,activity}[tab]||overview)(m);
 }
 function overview(m){
   const s=status(m),r=revK(m),p=plan(m),stg=STAGES[m.stage],ck=(m.checks&&m.checks[m.stage])||[];
@@ -702,6 +748,7 @@ function verEditor(m,cur){const base=cur?cur.alloc:[['Australian equities',25,'2
   return `<div class="veredit callout"><b>New version v${cur?cur.v+1:1}</b><div class="form">${base.map((a,i)=>`<div><label class="f" for="w_${k}_${i}">${esc(a[0])} (%)</label><input type="number" step="0.5" min="0" id="w_${k}_${i}" data-a="${esc(a[0])}" data-r="${esc(a[2])}" value="${a[1]}"></div>`).join('')}<div class="full"><label class="f" for="vn_${k}">What changed and why</label><input type="text" id="vn_${k}"></div></div><p id="vs_${k}" style="font-size:12.5px;color:var(--soft);margin:8px 0 0">Weights must total 100%.</p><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn blue" data-x="pubver" data-m="${k}">Publish to adviser</button><button class="btn ghost" data-x="cancelver">Cancel</button></div></div>`}
 
 /* ---------- benchmarking (three lenses, per ASIC REP 849 and RG 234) ---------- */
+const inkOn=h=>{const n=parseInt(h.slice(1),16),L=[n>>16,n>>8&255,n&255].map(c=>{c/=255;return c<=.03928?c/12.92:((c+.055)/1.055)**2.4});return .2126*L[0]+.7152*L[1]+.0722*L[2]>.18?'#000F47':'#fff'};
 const BENCH=[
  {k:'comp',n:'Composite benchmark',g:'Composite',c:'#82BAFF',d:'Model SAA weights applied to the APRA performance-test style asset-class indices'},
  {k:'peer',n:'Peer group median (multisector growth)',g:'Peer',c:'#2F7500',d:'Median of a multisector growth peer group, with the 25th–75th percentile band'},
@@ -748,7 +795,7 @@ function benchPanel(m,side){
   const sel=(m.bench&&m.bench.sel)||['comp','peer'],k=esc(m.id),ps=stats(P.port);
   const rows=[['Model portfolio',P.port,'var(--blue)',1],['Objective: CPI + '+P.cp+'% p.a.',P.B.cpi,'var(--ink)',0],...BENCH.filter(b=>sel.includes(b.k)).map(b=>[b.n,P.B[b.k],b.c,0])];
   const q1=quartile(P,12),q3=quartile(P,36),q5=quartile(P,60);
-  const chip=b=>`<button class="btn ${sel.includes(b.k)?'':'ghost'}" style="min-height:32px;padding:4px 12px;font-weight:500;font-size:13px;${sel.includes(b.k)?`background:${b.c};border-color:${b.c};color:#fff`:''}" data-x="bench" data-m="${k}" data-b="${b.k}" aria-pressed="${sel.includes(b.k)}" ${b.d?`title="${esc(b.d)}"`:''}>${esc(b.n)}</button>`;
+  const chip=b=>`<button class="btn ${sel.includes(b.k)?'':'ghost'}" style="min-height:32px;padding:4px 12px;font-weight:500;font-size:13px;${sel.includes(b.k)?`background:${b.c};border-color:${b.c};color:${inkOn(b.c)}`:''}" data-x="bench" data-m="${k}" data-b="${b.k}" aria-pressed="${sel.includes(b.k)}" ${b.d?`title="${esc(b.d)}"`:''}>${esc(b.n)}</button>`;
   return `<div class="card" style="margin-top:16px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 16px;align-items:flex-end"><div><h3>Benchmarking: three lenses</h3><div class="sub">Model v${P.mod.v} · growth ${P.growth} / defensive ${100-P.growth} · model returns after fees · 5 years to ${fmtD(P.S.dates[P.S.months])}</div></div>
    <label style="font-size:12.5px;color:var(--soft)">Objective<select class="sm" data-x2="cpi" data-m="${k}" style="display:block;margin-top:4px">${[2,3,4].map(x=>`<option value="${x}" ${x===P.cp?'selected':''}>CPI + ${x}%</option>`).join('')}</select></label></div>
    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:14px">
@@ -854,7 +901,9 @@ document.addEventListener('click',async e=>{
   else if(x==='edcancel'){editM=null;render()}
   else if(x==='edsave'){saveDetails(m)}
   else if(x==='psel'){pSel=m.id;pTab='overview';render();scrollTo(0,0)}
-  else if(x==='ptab'){pTab=b.dataset.t;render();scrollTo(0,0)}
+  else if(x==='ptab'){pTab=b.dataset.t;render();scrollTo(0,0);setTimeout(()=>{const t=$('#ptab_'+pTab);if(t){t.focus({preventScroll:true});t.scrollIntoView({block:'nearest',inline:'nearest'})}},0)}
+  else if(x==='pdoc'){const id=b.dataset.d;openReader(docBody(m,id),'Document')}
+  else if(x==='cmtyok'){const c=cmtyFor(m);if(!c)return;commit({...m,cmty:{q:c.ql,at:stamp(),by:myId||null}},'Adviser commentary ('+c.ql+') approved and released to the partner portal',false,true)}
   else if(x==='pbench'){const cur=benchSel(m),k2=b.dataset.b;pBench[m.id]=cur.includes(k2)?cur.filter(y=>y!==k2):[...cur,k2];render()}
   else if(x==='pidx'){pShowIdx=!pShowIdx;render()}
   else if(x==='pdet'){pDetails=!pDetails;render()}
@@ -1337,7 +1386,7 @@ function saveDetails(m){
 /* ---------- partner portal: calm, one thing at a time ---------- */
 let pSel=null,pTab='overview',dqStep={},pShowIdx=false,pDetails=false,pBench={};
 const benchSel=m=>persona!=='internal'?(pBench[m.id]||['comp']):((m.bench&&m.bench.sel)||['comp','peer']);
-const PTABS=[['overview','Overview'],['portfolio','Portfolio'],['performance','Performance'],['documents','Documents']];
+const PTABS=[['overview','Overview'],['portfolio','Portfolio'],['performance','Performance'],['updates','Updates'],['documents','Documents']];
 function portalShell(){
   $('#crumb').innerHTML='<span class="pp-brand">MARSH</span><span class="pp-crumb">Partner portal</span>';
 }
@@ -1378,13 +1427,12 @@ function ppPerformance(m){
   if(!P)return `<div class="pp-card"><h2>Performance</h2><p class="pp-muted">Performance appears once your portfolio design is agreed.</p></div>`;
   const ps=stats(P.port),ob=stats(P.B.cpi),q=quartile(P,60),sel=benchSel(m);
   const rows=[['Your model',P.port],['CPI + '+P.cp+'% objective',P.B.cpi],...BENCH.filter(b=>sel.includes(b.k)).map(b=>[b.n,P.B[b.k]])];
-  return `<div class="pp-card"><h2>How the model has performed</h2><p class="pp-muted">Five years to ${fmtD(P.S.dates[P.S.months])}, after fees</p>
-   <div class="pp-stats"><div class="pp-stat"><b>${pct(ps.y5)}</b><span>a year</span></div><div class="pp-stat"><b class="${ps.y5>=ob.y5?'pp-ok':'pp-bad'}">${pp(ps.y5-ob.y5)}</b><span>versus CPI + ${P.cp}%</span></div><div class="pp-stat"><b>${QN[q.q-1]}</b><span>quartile of peers</span></div></div>
+  return `<div class="pp-card"><h2>How the model has performed</h2><p class="pp-muted">Periods to ${fmtD(P.S.dates[P.S.months])}, after investment fees</p>${perfWarn0()}
+   <div class="pp-stats"><div class="pp-stat"><b>${pct(ps.y5)}</b><span>a year over 5 years</span></div><div class="pp-stat"><b class="${ps.y5>=ob.y5?'pp-ok':'pp-bad'}">${pp(ps.y5-ob.y5)}</b><span>versus CPI + ${P.cp}%, 5 years</span></div><div class="pp-stat"><b>${QN[q.q-1]}</b><span>quartile of peers, 5 years</span></div></div>
    <div class="fig bfig" id="bfig_${k}" style="height:260px;margin-top:20px"></div>
-   <div class="pp-links"><button class="pp-link" data-x="pidx" data-m="${k}">${pShowIdx?'Hide comparisons':'Compare with an index'}</button><button class="pp-link" data-x="pdet" data-m="${k}">${pDetails?'Hide details':'Show details'}</button></div>
+   <div class="pp-links"><button class="pp-link" data-x="pidx" data-m="${k}">${pShowIdx?'Hide comparisons':'Compare with an index'}</button></div>
    ${pShowIdx?`<div class="pp-chips">${BENCH.map(b=>`<button class="${sel.includes(b.k)?'on':''}" data-x="pbench" data-m="${k}" data-b="${b.k}" aria-pressed="${sel.includes(b.k)}">${esc(b.n)}</button>`).join('')}</div>`:''}
-   ${pDetails?`<div class="scroll"><table class="tbl mono" style="margin-top:12px"><thead><tr><th style="font-family:inherit">Series</th><th>1 yr</th><th>3 yrs p.a.</th><th>5 yrs p.a.</th></tr></thead><tbody>${rows.map(([n,r])=>{const s=stats(r);return `<tr><td style="font-family:inherit">${esc(n)}</td><td>${pct(s.y1)}</td><td>${pct(s.y3)}</td><td>${pct(s.y5)}</td></tr>`}).join('')}</tbody></table></div>`:''}
-   <p class="pp-foot">Model returns after fees; your clients’ own returns will differ. Figures in this preview are simulated.</p></div>`;
+   ${perfTable(m,P,false)}${perfWarn(P)}</div>`;
 }
 function ppField(m,[id,l,t]){
   const a=(m.ddq||{}).a||{},k=esc(m.id),v=a[id]??'';
@@ -1410,25 +1458,131 @@ function ppDocuments(m){
   }else if(d&&(d.status==='Submitted'||d.status==='Reviewed')){
     out+=`<div class="pp-card"><h2>Due-diligence questionnaire</h2><div class="pp-row"><span>${d.status==='Reviewed'?'Reviewed by Marsh':'Submitted, with Marsh for review'}</span><span class="pp-ok">✓ ${d.attest?'Signed by '+esc(d.attest.name):'Submitted'}</span></div></div>`;
   }
-  const docs=Object.entries(sg);
-  out+=`<div class="pp-card"><h2>Agreements</h2>${docs.length?docs.map(([key,v])=>`<div class="pp-row"><span>${esc(docName(m,key))}</span><span class="${v.s==='Signed'?'pp-ok':'pp-amb'}">${v.s==='Signed'?'✓ Signed':'● Waiting for signature'}</span></div>`).join(''):'<p class="pp-muted">Agreements will appear here when they’re ready to sign.</p>'}</div>`;
-  return out;
+  const wait=Object.entries(sg).filter(([,v])=>v.s!=='Signed');
+  if(wait.length)out+=`<div class="pp-card"><h2>Waiting for your signature</h2>${wait.map(([key])=>`<div class="pp-row"><span>${esc(docName(m,key))}</span><span class="pp-amb">● Sent to you</span></div>`).join('')}</div>`;
+  return out+ppVault(m);
 }
 function portal(p){
   const ms=mandates.filter(m=>m.partner===p);
   if(!ms.length)return `<div class="pp"><h1 class="pp-title">No onboardings yet</h1><p class="pp-sub">When Marsh starts an onboarding with you, it will appear here.</p></div>`;
   if(!pSel||!ms.some(m=>m.id===pSel))pSel=ms[0].id;
   const m=ms.find(x=>x.id===pSel),s=status(m),first=m.contact?String(m.contact).split(' ')[0]:'';
-  const tabs=PTABS.map(([t,n])=>`<button class="${pTab===t?'on':''}" data-x="ptab" data-t="${t}" data-m="${esc(m.id)}">${n}</button>`).join('');
-  const body={overview:ppOverview,portfolio:ppPortfolio,performance:ppPerformance,documents:ppDocuments}[pTab]||ppOverview;
+  const tabs=PTABS.map(([t,n])=>`<button role="tab" id="ptab_${t}" aria-selected="${pTab===t}" aria-controls="ppanel" tabindex="${pTab===t?0:-1}" class="${pTab===t?'on':''}" data-x="ptab" data-t="${t}" data-m="${esc(m.id)}">${n}</button>`).join('');
+  const body={overview:ppOverview,portfolio:ppPortfolio,performance:ppPerformance,updates:ppUpdates,documents:ppDocuments}[pTab]||ppOverview;
   return `<div class="pp">${ms.length>1?`<div class="pp-seg pp-seg-sm" style="margin:4px 0 20px">${ms.map(x=>`<button class="${x.id===m.id?'on':''}" data-x="psel" data-m="${esc(x.id)}">${esc(x.name)}</button>`).join('')}</div>`:''}
    <p class="pp-hello">Hello${first?', '+esc(first):''}</p>
    <h1 class="pp-title">${esc(m.name)}</h1>
    <p class="pp-sub">${m.stage>=6?'Live.':s.late?'A little behind plan.':'On track.'} ${m.stage>=6?'':'Expected to go live <b>'+esc(fmtD(projGo(m)))+'</b>.'}</p>
-   <div class="pp-steps">${PSTAGE.map((x,i)=>`<div class="pp-step ${i<m.stage?'done':i===m.stage?'cur':''}"><i></i><span>${esc(x)}</span></div>`).join('')}</div>
-   <div class="pp-seg" role="tablist">${tabs}</div>
-   ${body(m)}
+   <ol class="pp-steps" aria-label="Onboarding progress">${PSTAGE.map((x,i)=>`<li class="pp-step ${i<m.stage?'done':i===m.stage?'cur':''}"${i===m.stage?' aria-current="step"':''}><i aria-hidden="true"></i><span>${esc(x)}<span class="vh-only">${i<m.stage?', done':i===m.stage?', current step':''}</span></span></li>`).join('')}</ol>
+   <div class="pp-seg pp-tabs" role="tablist" aria-label="Sections">${tabs}</div>
+   <div id="ppanel" role="tabpanel" aria-labelledby="ptab_${pTab}">${body(m)}</div>
    <p class="pp-foot" style="text-align:center;margin-top:28px">Preview of the partner portal. You see only your own onboardings; Marsh’s internal notes and commercial terms are never shown here.</p></div>`;
+}
+
+/* ---------- round 3: adviser experience — commentary, change notices, document vault, reader ---------- */
+const cobrand=m=>String(m.name||'').replace(/\s+(Financial Services|Financial Planners|Financial Planning|Financial Group|Financial|Wealth|Group|Pty Ltd)$/i,'')||m.name;
+function cmtyFor(m){
+  const P=perfFor(m);if(!P)return null;const S=P.S,n=S.months,end=S.dates[n];
+  const q3=r=>r.slice(-3).reduce((a,x)=>a*(1+x),1)-1;
+  const mq=q3(P.port),oq=q3(P.B.cpi);
+  const contrib=P.mod.alloc.map(([a,w])=>[a,w/100*q3(S.r[acKey(a)])]).sort((x,y)=>y[1]-x[1]);
+  const V=m.models||[],cur=P.mod,prev=V.find(x=>x.v===cur.v-1);
+  const moves=prev?cur.alloc.map(([a,w])=>{const p=prev.alloc.find(x=>x[0]===a);return [a,+(w-(p?p[1]:0)).toFixed(1)]}).filter(x=>x[1]):[];
+  const ql=`Three months to ${fmtD(end)}`;
+  const paras=[
+   `The model returned ${pct(mq)} over the three months, ${mq>=oq?'ahead of':'behind'} its CPI + ${P.cp}% objective (${pct(oq)} for the period).`,
+   `${contrib[0][0]} added most to returns (${pp(contrib[0][1])} contribution)${contrib[contrib.length-1][1]<0?`, while ${contrib[contrib.length-1][0]} detracted (${pp(contrib[contrib.length-1][1])})`:''}.`,
+   moves.length?`Positioning: model version ${cur.v} ${moves.map(([a,d])=>(d>0?'raised ':'reduced ')+a+' by '+Math.abs(d)+' point'+(Math.abs(d)===1?'':'s')).join(', ')}.${cur.note?' '+cur.note:''}`:`Positioning is unchanged from version ${cur.v}: growth ${P.growth}% and defensive ${100-P.growth}%.`,
+   `We will review the portfolio with ${cobrand(m)} at the next investment committee.`];
+  return {ql,end,paras,mq,oq,P};
+}
+function commentaryHtml(m,c,full){
+  return `<div class="pp-cobrand"><span>${esc(cobrand(m))}</span><i aria-hidden="true">×</i><span>Marsh Investments</span></div>
+   <h2 style="margin-top:10px">Model commentary</h2><p class="pp-muted">${esc(c.ql)} · model version ${c.P.mod.v}</p>
+   ${(full?c.paras:c.paras.slice(0,2)).map(p=>`<p class="pp-para">${esc(p)}</p>`).join('')}
+   <p class="pp-foot">Simulated figures for this preview. Past performance is not a reliable indicator of future performance. General information only; it does not take into account any client’s objectives, financial situation or needs.</p>`;
+}
+function notices(m){
+  const out=[];const V=(m.models||[]).slice().sort((a,b)=>a.v-b.v);
+  V.forEach((v,i)=>{if(!i&&v.status!=='Adviser approved')return;const p=V[i-1];
+    out.push({k:'model',at:v.at,t:`Model version ${v.v}${p?'':' agreed'}`,status:v.status==='Adviser approved'?'Approved by you':v.status==='Shared with adviser'?'Awaiting your review':v.status,
+      what:p?v.alloc.map(([a,w])=>{const x=p.alloc.find(y=>y[0]===a);const d=+(w-(x?x[1]:0)).toFixed(1);return d?`${a} ${x?x[1]:0}% → ${w}%`:null}).filter(Boolean):v.alloc.map(([a,w])=>`${a} ${w}%`),why:v.note||''})});
+  (m.trades||[]).forEach(t=>out.push({k:'trade',at:t.at,t:`Rebalance ${t.id}`,status:t.status,what:(t.lines||[]).map(l=>`${l[1]} ${l[0]}: ${fmtAmt(Math.abs(l[2]))}`),why:t.trigger==='Drift breach'||/Drift/.test(t.trigger||'')?'One or more asset classes moved outside the agreed range, so the portfolio is traded back to the model.':String(t.trigger||'')}));
+  out.sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+  return out.map((n,i)=>({...n,no:'CN-'+String(out.length-i).padStart(3,'0')}));
+}
+const fmtAmt=v=>v>=1e6?'$'+(v/1e6).toFixed(1)+'m':'$'+Math.round(v/1000)+'k';
+function noticeHtml(n){return `<p class="pp-eyebrow">${esc(n.no)} · ${esc(fmtS(n.at))}</p><h2>${esc(n.t)}</h2><p class="pp-muted">${esc(n.status)}</p>
+  <h3 class="pp-h3">What changed</h3><ul class="pp-list">${n.what.map(w=>`<li>${esc(w)}</li>`).join('')||'<li>No changes</li>'}</ul>${n.why?`<h3 class="pp-h3">Why</h3><p class="pp-para">${esc(n.why)}</p>`:''}`}
+function ppUpdates(m){
+  const c=cmtyFor(m),ok=m.cmty&&c&&m.cmty.q===c.ql,N=notices(m),k=esc(m.id);
+  return `<div class="pp-card">${ok?commentaryHtml(m,c,false)+`<button class="pp-link" data-x="pdoc" data-d="cmty" data-m="${k}">Read the full commentary</button>`:'<h2>Model commentary</h2><p class="pp-muted">Your quarterly commentary will appear here once the investment team has approved it.</p>'}</div>
+  <div class="pp-card"><h2>Change notices</h2><p class="pp-muted">Every change to your portfolio, newest first.</p>
+   ${N.length?`<ul class="pp-notices">${N.map((n,i)=>`<li><button class="pp-nrow" data-x="pdoc" data-d="n${i}" data-m="${k}"><span><b>${esc(n.t)}</b><small>${esc(n.no)} · ${esc(fmtD(parseD(n.at)))}</small></span><span class="${/Awaiting|Proposed/.test(n.status)?'pp-amb':'pp-muted'}">${esc(n.status)}</span><i aria-hidden="true">›</i></button></li>`).join('')}</ul>`:'<p class="pp-muted" style="margin-top:12px">No changes yet.</p>'}</div>`;
+}
+function vault(m){
+  const c=cmtyFor(m),G=[];
+  const ag=Object.entries(m.sign||{}).map(([key,v])=>({id:'sg_'+key,n:docName(m,key),at:v.at,s:v.s==='Signed'?'Signed':'Waiting for signature'}));
+  if(ag.length)G.push(['Agreements',ag]);
+  const pf=(m.models||[]).filter(v=>v.status!=='Draft').slice().reverse().map(v=>({id:'mv'+v.v,n:`Portfolio design, version ${v.v}`,at:v.at,s:v.status==='Adviser approved'?'Approved':v.status==='Shared with adviser'?'For review':'Superseded'}));
+  if(pf.length)G.push(['Portfolio',pf]);
+  const rp=[];if(m.cmty&&c&&m.cmty.q===c.ql)rp.push({id:'cmty',n:`Model commentary: ${c.ql}`,at:m.cmty.at,s:'Approved'});
+  if(c)rp.push({id:'perf',n:`Performance summary to ${fmtD(c.end)}`,at:isoD(c.end)+'T00:00',s:'Simulated'});
+  if(rp.length)G.push(['Reports',rp]);
+  const N=notices(m);if(N.length)G.push(['Change notices',N.map((n,i)=>({id:'n'+i,n:`${n.no} · ${n.t}`,at:n.at,s:n.status}))]);
+  if(m.ddq&&m.ddq.attest)G.push(['Due diligence',[{id:'ddq',n:'Due-diligence questionnaire and attestation',at:m.ddq.submittedAt,s:m.ddq.status}]]);
+  return G;
+}
+function ppVault(m){
+  const G=vault(m),k=esc(m.id);
+  return `<div class="pp-card"><h2>Document vault</h2><p class="pp-muted">Everything shared between you and Marsh Investments, in one place.</p>
+   ${G.length?G.map(([g,ds])=>`<h3 class="pp-h3">${esc(g)}</h3><ul class="pp-notices">${ds.map(d=>`<li><button class="pp-nrow" data-x="pdoc" data-d="${esc(d.id)}" data-m="${k}"><span><b>${esc(d.n)}</b><small>${d.at?esc(fmtD(parseD(d.at))):''}</small></span><span class="pp-muted">${esc(d.s)}</span><i aria-hidden="true">›</i></button></li>`).join('')}</ul>`).join(''):'<p class="pp-muted" style="margin-top:12px">Documents will appear here as your onboarding progresses.</p>'}</div>`;
+}
+function docBody(m,id){
+  const c=cmtyFor(m);
+  if(id==='cmty'&&c)return commentaryHtml(m,c,true);
+  if(/^n\d+$/.test(id)){const n=notices(m)[+id.slice(1)];return n?noticeHtml(n):''}
+  if(/^mv\d+$/.test(id)){const v=(m.models||[]).find(x=>x.v===+id.slice(2));if(!v)return '';
+    return `<p class="pp-eyebrow">Portfolio design · ${esc(fmtS(v.at))}</p><h2>Version ${v.v}</h2><div class="scroll"><table class="pp-tbl"><caption class="vh-only">Asset allocation, version ${v.v}</caption><thead><tr><th scope="col">Asset class</th><th scope="col">Target</th><th scope="col">Range</th></tr></thead><tbody>${v.alloc.map(([a,w,r])=>`<tr><th scope="row">${esc(a)}</th><td>${w}%</td><td>${esc(r||'')}</td></tr>`).join('')}</tbody></table></div>${v.note?`<h3 class="pp-h3">Notes</h3><p class="pp-para">${esc(v.note)}</p>`:''}`}
+  if(id==='perf'&&c)return `<p class="pp-eyebrow">Performance summary</p><h2>To ${esc(fmtD(c.end))}</h2>${perfTable(m,c.P,true)}${perfWarn(c.P)}`;
+  if(id==='ddq'&&m.ddq)return `<p class="pp-eyebrow">Due diligence</p><h2>Questionnaire and attestation</h2><p class="pp-para">${esc(m.ddq.status)}. Signed by ${esc(m.ddq.attest.name)} on ${esc(fmtS(m.ddq.attest.at))}.</p><p class="pp-muted">${DDQ_Q.filter(q=>ddqAnswered(q,m.ddq.a||{})).length} of ${DDQ_N} questions answered.</p>`;
+  if(id.startsWith('sg_')){const key=id.slice(3),v=(m.sign||{})[key];return `<p class="pp-eyebrow">Agreement</p><h2>${esc(docName(m,key))}</h2><p class="pp-para">${v&&v.s==='Signed'?'Signed by all parties on '+esc(fmtS(v.at))+'.':'Sent for signature on '+esc(fmtS(v&&v.at))+'.'}</p><p class="pp-muted">In production the executed copy opens here from Marsh’s document system. This preview shows status and signing history only.</p>`}
+  return '<p class="pp-muted">Not available.</p>';
+}
+document.addEventListener('keydown',e=>{const t=e.target;if(!t||t.getAttribute('role')!=='tab'||!t.closest('.pp-tabs'))return;const L=[...t.parentNode.querySelectorAll('[role=tab]')],i=L.indexOf(t);let j=null;if(e.key==='ArrowRight')j=(i+1)%L.length;else if(e.key==='ArrowLeft')j=(i-1+L.length)%L.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=L.length-1;if(j!=null){e.preventDefault();L[j].click()}});
+let readerRet=null;
+function openReader(html,label){
+  closeReader();readerRet=document.activeElement;
+  const d=document.createElement('div');d.id='reader';d.className='pp-reader';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',label||'Document');
+  d.innerHTML=`<div class="pp-sheet" tabindex="-1"><button class="pp-close" aria-label="Close">×</button>${html}</div>`;
+  document.body.append(d);document.body.style.overflow='hidden';
+  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.pp-close'))closeReader()});
+  d.addEventListener('keydown',e=>{if(e.key==='Escape')closeReader();if(e.key==='Tab'){const f=[...d.querySelectorAll('button,a[href],[tabindex="0"]')];if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+  d.querySelector('.pp-close').focus();
+}
+function closeReader(){const d=$('#reader');if(d){d.remove();document.body.style.overflow='';if(readerRet&&readerRet.focus)readerRet.focus();readerRet=null}}
+/* RG 234 (Jun 2026): standard 1/3/5-year periods equally prominent (234.93–.97), warning beside the figures (234.83–.86), simulated returns labelled (234.112, .119), fair comparisons with material differences disclosed (234.67, .71–.73), end date shown and fresh (234.82, .101–.102). */
+const perfWarn0=()=>'<span class="pp-sim">Simulated for this preview</span>';
+function perfTable(m,P,all){
+  const sel=benchSel(m);
+  const rows=[['Your model',P.port,1],['CPI + '+P.cp+'% objective',P.B.cpi],['Peer median (similar portfolios)',P.B.peer],...BENCH.filter(b=>(all||sel.includes(b.k))&&b.k!=='peer').map(b=>[b.n,P.B[b.k]])];
+  return `<div class="scroll"><table class="pp-tbl pp-perf"><caption class="vh-only">Returns to ${esc(fmtD(P.S.dates[P.S.months]))}</caption><thead><tr><th scope="col"></th><th scope="col">1 year</th><th scope="col">3 years<small>a year</small></th><th scope="col">5 years<small>a year</small></th></tr></thead><tbody>${rows.map(([n,r,me])=>{const s=stats(r);return `<tr${me?' class="me"':''}><th scope="row">${esc(n)}</th><td>${pct(s.y1)}</td><td>${pct(s.y3)}</td><td>${pct(s.y5)}</td></tr>`}).join('')}</tbody></table></div>`;
+}
+function perfWarn(P){
+  const end=P.S.dates[P.S.months],stale=(Date.now()-end.getTime())>92*864e5;
+  return `<div class="pp-warn" role="note"><b>Simulated returns, not actual results.</b> Past performance is not a reliable indicator of future performance.</div>
+   ${stale?`<p class="pp-amb" style="margin:8px 0 0">These figures are more than three months old.</p>`:''}
+   <details class="pp-how"><summary>How we show performance</summary><ul class="pp-list">
+    <li>Periods to ${esc(fmtD(end))}. One, three and five years are always shown together, with equal weight.</li>
+    <li>Model returns after investment fees. Your clients’ returns will differ with platform fees, adviser fees, cash flows and timing.</li>
+    <li>Peers are portfolios with a similar growth and defensive mix. Indices carry no fees and cannot be bought directly.</li>
+    <li>In this preview all figures are simulated. In production, actual model returns are shown, kept separate from any modelled figures.</li>
+    <li>Presented in line with ASIC Regulatory Guide 234 (June 2026).</li></ul></details>`;
+}
+function commentaryPanel(m){
+  const c=cmtyFor(m);if(!c)return '';const ok=m.cmty&&m.cmty.q===c.ql,k=esc(m.id);
+  return `<div class="card" style="margin-top:16px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:flex-start"><div><h3>Adviser commentary · ${esc(c.ql)}</h3><div class="sub">Drafted by the engine from the model’s data; co-branded with ${esc(cobrand(m))}. Partners see it only once approved.</div></div>${ok?`<span class="pill ok">Released ${esc(fmtS(m.cmty.at))}</span>`:`<button class="btn" data-x="cmtyok" data-m="${k}">Approve and release</button>`}</div>
+   <div class="cmty-prev">${c.paras.map(p=>`<p>${esc(p)}</p>`).join('')}</div></div>`;
 }
 
 /* ---------- save / audit ---------- */
